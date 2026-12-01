@@ -183,6 +183,44 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: "gym-whatsapp-n8n",
+      title: "Gym WhatsApp Automation System (n8n)",
+      category: "n8n Workflow Automation",
+      period: "Nov 2026",
+      role: "Automation & Full-Stack Developer",
+      statusBadge: "7 n8n Workflows",
+      description: "Automated gym management and WhatsApp member retention system powered by 7 production n8n workflows, Google Sheets schemas, and a React + Vite command center UI.",
+      longDescription: "End-to-end automated gym operations and member retention platform built using 7 modular n8n workflows backed by Google Sheets and a React 19 + Vite command center UI. Automates member onboarding and expiry calculation, front-desk check-in warnings, early/late renewal extensions, scheduled 19:00 IST WhatsApp outreach (expiry reminders, Day 1/7/21 check-ins, 7-day absence nudges), nightly 21:00 IST owner email reports with tap-to-send wa.me links, global error alerts, and public member opt-out handling.",
+      technologies: ["n8n", "WhatsApp Automation", "Google Sheets", "React", "Vite", "JavaScript", "Webhooks", "Asia/Kolkata Cron"],
+      highlights: [
+        "7 production-ready n8n workflows automating onboarding, check-in expiry warnings, renewals, opt-outs, and global error alerts",
+        "Scheduled 19:00 IST WhatsApp retention engine covering expiry reminders, Day 1/7/21 milestones, and 7-day absence follow-ups",
+        "Nightly 21:00 IST owner summary email report with direct tap-to-send wa.me links for quick member outreach",
+        "React 19 + Vite Command Center UI with Dashboard, Members, Front Desk, WhatsApp Queue, Owner Report & Settings views"
+      ],
+      githubUrl: "https://github.com/reddyvinay0612/Gym-WhatsApp-Automation-Using-n8n",
+      featured: true
+    },
+    {
+      id: "smart-hotel-qr-n8n",
+      title: "Smart Hotel QR & Workflow Automation System (n8n)",
+      category: "n8n Workflow Automation",
+      period: "Nov 2026",
+      role: "System Architect & Developer",
+      statusBadge: "6 n8n Workflows",
+      description: "Contactless QR hospitality platform replacing manual hotel registers and fragmented guest communication with 6 event-driven n8n workflows across lodge, dining, kitchen, and billing.",
+      longDescription: "Contactless, mobile-first hospitality management platform combining React, a Node.js webhook proxy server, QR code generation, and 6 event-driven n8n workflows. Digitizes room & multi-guest table QR ordering, role-gated operations portals (Guest, Reception, Kitchen, Waiter, Admin, Owner), live room-service routing, reception GST billing, negative feedback escalation, and automated nightly owner operational summaries.",
+      technologies: ["n8n", "Node.js", "React", "QR Code", "Webhooks", "Vite", "Role-Based Auth", "Event-Driven Workflows"],
+      highlights: [
+        "6 event-driven n8n workflows orchestrating bookings, room-service routing, restaurant dining, GST billing, feedback escalation, and nightly owner summaries",
+        "Contactless QR ordering for lodge rooms and shared dining tables with instant kitchen and waiter dispatch",
+        "Role-gated portals (Reception, Kitchen, Waiter, Admin, Owner) secured via a custom Node.js webhook & session server",
+        "Automated feedback routing workflow escalating low ratings to management while guiding satisfied guests to review links"
+      ],
+      githubUrl: "https://github.com/reddyvinay0612/Smart-Hotel-QR-Workflow-Automation-System-Using-n8n",
+      featured: true
+    },
+    {
       id: "house-price-prediction",
       title: "Bharat House Price Estimator",
       category: "Machine Learning & XAI",

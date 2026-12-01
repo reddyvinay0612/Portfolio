@@ -20,6 +20,7 @@ export const Projects: React.FC = () => {
 
   const categories = [
     'All',
+    'n8n Workflow Automation',
     'Machine Learning & XAI',
     'FinTech & AI Security',
     'Full Stack & AI',
