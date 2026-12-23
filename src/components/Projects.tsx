@@ -5,6 +5,12 @@ import { PORTFOLIO_DATA, Project } from '../data/portfolioData';
 
 const CATEGORIES = ['All', 'n8n Automation', 'ML & XAI', 'Full-Stack & AI'] as const;
 
+const CATEGORY_BADGES: Record<Project['category'], string> = {
+  'n8n Automation': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  'ML & XAI': 'bg-sky-50 text-sky-800 border-sky-200',
+  'Full-Stack & AI': 'bg-amber-50 text-amber-800 border-amber-200',
+};
+
 export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -70,7 +76,7 @@ export const Projects: React.FC = () => {
           {filteredProjects.map((project, idx) => (
             <article
               key={project.id}
-              className="group bg-[#FAF9F6] border border-[#E6E4DD] rounded-lg overflow-hidden flex flex-col justify-between hover:border-[#141413]/40 transition-colors"
+              className="group bg-white border border-[#E6E4DD] rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_2px_16px_-4px_rgba(20,20,19,0.06)] hover:shadow-[0_18px_38px_-12px_rgba(15,76,92,0.18)] hover:-translate-y-1 hover:border-[#0F4C5C]/40 transition-all duration-300"
             >
               <div>
                 {/* Project Preview Image */}
@@ -78,26 +84,26 @@ export const Projects: React.FC = () => {
                   type="button"
                   onClick={() => setSelectedProject(project)}
                   aria-label={`Inspect ${project.title} case study`}
-                  className="block w-full aspect-[16/9] overflow-hidden bg-[#F2F0EA] border-b border-[#E6E4DD] cursor-pointer"
+                  className="block w-full aspect-[16/9] overflow-hidden bg-[#0F172A] border-b border-[#E6E4DD] cursor-pointer"
                 >
                   <img
                     src={project.image}
                     alt={project.title}
                     loading="lazy"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </button>
 
                 {/* Project Body */}
                 <div className="p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#787872]">
-                    <span>
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                    <span className={`px-2.5 py-0.5 rounded-full border font-medium ${CATEGORY_BADGES[project.category]}`}>
                       {String(idx + 1).padStart(2, '0')} · {project.category}
                     </span>
-                    <span className="text-[#0F4C5C] font-medium">{project.metricPill}</span>
+                    <span className="text-[#0F4C5C] font-semibold">{project.metricPill}</span>
                   </div>
 
-                  <div className="mt-2 flex items-baseline justify-between gap-2">
+                  <div className="mt-3 flex items-baseline justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
@@ -121,15 +127,22 @@ export const Projects: React.FC = () => {
                     ))}
                   </ul>
 
-                  {/* Clean Mono Stack */}
-                  <p className="mt-4 font-mono text-[11px] text-[#787872]">
-                    {project.technologies.join(' · ')}
-                  </p>
+                  {/* Clean Tech Pills */}
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E6E4DD] font-mono text-[11px] text-[#52524E]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
               {/* Footer Actions */}
-              <div className="px-5 sm:px-6 py-3.5 border-t border-[#E6E4DD] bg-white flex items-center justify-between text-xs font-medium">
+              <div className="px-5 sm:px-6 py-3.5 border-t border-[#E6E4DD] bg-[#FAF9F6] flex items-center justify-between text-xs font-medium">
                 <span className="font-mono text-[#787872]">{project.period}</span>
 
                 <div className="flex items-center gap-4">

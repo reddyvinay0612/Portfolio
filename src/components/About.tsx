@@ -63,20 +63,38 @@ export const About: React.FC = () => {
               Technical Capabilities
             </h3>
 
-            <div className="bg-white border border-[#E6E4DD] rounded-lg divide-y divide-[#E6E4DD]">
-              {skillGroups.map((group) => (
-                <div
-                  key={group.title}
-                  className="p-4 sm:px-5 sm:py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline"
-                >
-                  <div className="sm:col-span-4 text-xs font-mono font-medium uppercase tracking-wider text-[#141413]">
-                    {group.title}
+            <div className="bg-white border border-[#E6E4DD] rounded-xl divide-y divide-[#E6E4DD] shadow-[0_2px_16px_-4px_rgba(20,20,19,0.05)]">
+              {skillGroups.map((group, idx) => {
+                const dots = [
+                  'bg-sky-600',
+                  'bg-teal-600',
+                  'bg-emerald-600',
+                  'bg-amber-600',
+                  'bg-rose-600',
+                  'bg-slate-600',
+                ];
+                return (
+                  <div
+                    key={group.title}
+                    className="p-4 sm:px-5 sm:py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start"
+                  >
+                    <div className="sm:col-span-4 flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#141413] pt-1">
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${dots[idx % dots.length]}`} />
+                      <span>{group.title}</span>
+                    </div>
+                    <div className="sm:col-span-8 flex flex-wrap gap-1.5">
+                      {group.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2.5 py-0.5 rounded bg-[#FAF9F6] border border-[#E6E4DD] text-xs font-medium text-[#141413]"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="sm:col-span-8 text-sm text-[#52524E] leading-relaxed">
-                    {group.skills.join(' · ')}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </motion.div>

@@ -80,8 +80,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
 
           {/* Right Portrait Column */}
           <div className="md:col-span-4 flex flex-col md:items-end">
-            <figure className="w-56 sm:w-64 md:w-full max-w-[270px] bg-white p-2.5 border border-[#E6E4DD] rounded-lg">
-              <div className="aspect-[4/5] overflow-hidden rounded bg-[#F2F0EA]">
+            <figure className="w-56 sm:w-64 md:w-full max-w-[270px] bg-white p-2.5 border border-[#E6E4DD] rounded-xl shadow-[0_16px_40px_-14px_rgba(20,20,19,0.16)]">
+              <div className="aspect-[4/5] overflow-hidden rounded-lg bg-[#F2F0EA]">
                 <img
                   src={profileImg}
                   alt="Vinayprakash"
@@ -90,11 +90,27 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
               </div>
               <figcaption className="mt-2.5 px-1 flex items-center justify-between text-[11px] font-mono text-[#787872]">
                 <span>PESITM · Class of 2027</span>
-                <span>GPA {personal.gpa.split('/')[0].trim()}</span>
+                <span className="text-[#0F4C5C] font-semibold">GPA {personal.gpa.split('/')[0].trim()}</span>
               </figcaption>
             </figure>
           </div>
         </motion.div>
+
+        {/* Grounded Domain Strip */}
+        <div className="mt-12 pt-6 border-t border-[#E6E4DD] flex flex-wrap items-center gap-x-8 gap-y-3 text-xs font-mono text-[#52524E]">
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-600" />
+            <span>n8n Workflow Automation (13 Flows)</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-sky-600" />
+            <span>Explainable ML &amp; Computer Vision</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-amber-600" />
+            <span>Full-Stack React, FastAPI &amp; Node.js</span>
+          </span>
+        </div>
       </div>
     </section>
   );
