@@ -1,62 +1,33 @@
 export interface Project {
   id: string;
   title: string;
-  category: string;
+  category: 'n8n Automation' | 'ML & XAI' | 'Full-Stack & AI';
   period: string;
   role?: string;
+  metricPill: string;
   description: string;
-  longDescription?: string;
+  problem: string;
+  architecture: string;
   technologies: string[];
   highlights: string[];
   githubUrl?: string;
-  demoUrl?: string;
-  featured: boolean;
-  statusBadge?: string;
+  diagramType: 'n8n-gym' | 'n8n-hotel' | 'camps' | 'housing' | 'ecowatt' | 'fintech' | 'skin' | 'resource-hub';
 }
 
-export interface Education {
-  institution: string;
-  location: string;
-  degree: string;
-  graduation: string;
-  gpa: string;
-  concentrations: string[];
-  coursework: string[];
-}
-
-export interface EventItem {
-  title: string;
-  category: 'Hackathon' | 'Development Program' | 'Industrial Visit';
-  organization: string;
-  duration?: string;
-  description: string;
-  badge?: string;
-}
-
-export interface ServiceItem {
+export interface TimelineEntry {
   id: string;
-  number: string;
+  type: 'Education' | 'Training' | 'Visit' | 'Hackathon';
   title: string;
-  subtitle: string;
-  description: string;
-  iconName: string;
+  organization: string;
+  location: string;
+  period: string;
+  summary: string;
+  details: string[];
+}
+
+export interface SkillGroup {
+  title: string;
   skills: string[];
-}
-
-export interface StatCounter {
-  value: string;
-  numeric: number;
-  suffix?: string;
-  label: string;
-  description: string;
-}
-
-export interface TechBadge {
-  name: string;
-  category: 'Languages' | 'Frontend' | 'Backend' | 'AI & Data' | 'Cloud & DB' | 'Tools';
-  bgColor: string;
-  textColor: string;
-  iconSymbol?: string;
 }
 
 export interface Certification {
@@ -73,469 +44,387 @@ export interface Certification {
   verificationBadge: string;
 }
 
-export interface SkillCategory {
-  title: string;
-  iconName: string;
-  skills: { name: string; level?: number; icon?: string }[];
-}
-
 export const PORTFOLIO_DATA = {
   personal: {
-    name: "VINAYPRAKASH",
-    shortName: "Vinay",
-    title: "Computer Science & Design Engineer",
-    tagline: "Crafting intelligent AI systems & high-impact digital experiences",
-    about: "Computer Science and Design student at PES Institute of Technology & Management with a solid 8.02 GPA. Passionate about building AI-powered web applications, FinTech security solutions, and intuitive user interfaces.",
-    location: "Kalaburgi, Karnataka, India",
-    timezone: "Asia/Kolkata",
-    email: "vinayprakashvg@gmail.com",
-    phone: "+91 9353642283",
-    github: "https://github.com/reddyvinay0612",
-    linkedin: "https://linkedin.com/in/vinayprakash-gummat-8495b3396",
-    spokenLanguages: ["English", "Kannada", "Hindi"]
+    name: 'VINAYPRAKASH',
+    displayName: 'Vinayprakash',
+    headline: 'Building full-stack web apps, explainable AI systems, and n8n workflow automations.',
+    aboutParagraphs: [
+      'I am a final-year B.E. Computer Science & Design student at PES Institute of Technology and Management, Shivamogga (Class of 2027, GPA 7.65 / 10.00), based in Kalaburgi, Karnataka, India.',
+      'My engineering work focuses on practical, end-to-end systems: event-driven n8n workflow automations, calibrated machine learning pipelines with TreeSHAP explainability, and clean React, FastAPI, Flask, and Node.js applications.'
+    ],
+    location: 'Kalaburgi, Karnataka, India',
+    email: 'vinayprakashvg@gmail.com',
+    phone: '+91 9353642283',
+    github: 'https://github.com/reddyvinay0612',
+    linkedin: 'https://linkedin.com/in/vinayprakash-gummat-8495b3396',
+    spokenLanguages: ['English', 'Kannada', 'Hindi'],
+    availability: 'Open to Software & AI/ML Internships · 2027 Grad',
+    gpa: '7.65 / 10.00',
   },
 
-  counters: [
-    {
-      value: "13,320+",
-      numeric: 13320,
-      suffix: "+",
-      label: "Calibrated Records",
-      description: "Indian housing records evaluated across 5-fold cross-validation"
-    },
-    {
-      value: "98.94%",
-      numeric: 98.94,
-      suffix: "%",
-      label: "Champion Model R²",
-      description: "State-of-the-art predictive accuracy achieved in Bharat House Estimator"
-    },
-    {
-      value: "98%",
-      numeric: 98,
-      suffix: "%",
-      label: "Risk Early-Warning",
-      description: "Student dropout detection accuracy via XGBoost & TreeSHAP"
-    },
-    {
-      value: "8.02",
-      numeric: 8.02,
-      suffix: " / 10",
-      label: "Academic GPA",
-      description: "B.E. Computer Science & Design at PESITM Shivamogga"
-    }
-  ] as StatCounter[],
-
-  services: [
-    {
-      id: "fullstack-dev",
-      number: "01",
-      title: "Full-Stack Web Engineering",
-      subtitle: "React 18 • TypeScript • Node.js",
-      description: "Designing end-to-end web applications with component-driven architectures, responsive editorial aesthetics, high-performance APIs, and robust database layers.",
-      iconName: "Code2",
-      skills: ["React 18", "TypeScript", "Node.js", "Tailwind CSS", "Vite", "REST APIs"]
-    },
-    {
-      id: "ml-xai",
-      number: "02",
-      title: "Machine Learning & Explainable AI",
-      subtitle: "XGBoost • TreeSHAP • Scikit-Learn",
-      description: "Engineering calibrated regression and classification pipelines featuring TreeSHAP feature attributions, cross-validation, and real-time sensitivity simulators.",
-      iconName: "BrainCircuit",
-      skills: ["Python", "XGBoost", "Gradient Boosting", "TreeSHAP", "Scikit-Learn", "FastAPI"]
-    },
-    {
-      id: "fintech-security",
-      number: "03",
-      title: "FinTech & AI Threat Defense",
-      subtitle: "Agentic AI • Biometric Anti-Spoofing",
-      description: "Building proactive pre-transaction fraud prevention layers designed to counter synthetic biometric mimicry (voice, keystroke, facial gestures) generated by Agentic AI.",
-      iconName: "ShieldAlert",
-      skills: ["Threat Modeling", "Biometric Fraud Analysis", "Python", "FinTech Security", "Active Defense"]
-    },
-    {
-      id: "vision-deep-learning",
-      number: "04",
-      title: "Computer Vision & Diagnostics",
-      subtitle: "CNNs • OpenCV • MediaPipe",
-      description: "Developing intelligent image processing pipelines using convolutional neural networks, MediaPipe facial landmarks, and automated diagnostic report generation.",
-      iconName: "Eye",
-      skills: ["TensorFlow", "Keras", "OpenCV", "MediaPipe", "Flask", "Image Processing"]
-    }
-  ] as ServiceItem[],
-
-  education: {
-    institution: "PES INSTITUTE OF TECHNOLOGY AND MANAGEMENT",
-    location: "Shivamogga, Karnataka",
-    degree: "B.E. in Computer Science and Design",
-    graduation: "Expected Graduation, June 2027",
-    gpa: "8.02 / 10.00",
-    concentrations: ["Technology", "Design"],
-    coursework: [
-      "Data Structures & Algorithms",
-      "Object Oriented Design",
-      "Object-Oriented Programming",
-      "Web Technologies",
-      "Database Systems"
-    ]
-  } as Education,
+  heroStats: [
+    { value: '8+', label: 'Shipped Projects' },
+    { value: '13', label: 'n8n Production Workflows' },
+    { value: '3', label: 'Competitive Hackathons' },
+  ],
 
   projects: [
     {
-      id: "gym-whatsapp-n8n",
-      title: "Gym WhatsApp Automation System (n8n)",
-      category: "n8n Workflow Automation",
-      period: "Nov 2026",
-      role: "Automation & Full-Stack Developer",
-      statusBadge: "7 n8n Workflows",
-      description: "Automated gym management and WhatsApp member retention system powered by 7 production n8n workflows, Google Sheets schemas, and a React + Vite command center UI.",
-      longDescription: "End-to-end automated gym operations and member retention platform built using 7 modular n8n workflows backed by Google Sheets and a React 19 + Vite command center UI. Automates member onboarding and expiry calculation, front-desk check-in warnings, early/late renewal extensions, scheduled 19:00 IST WhatsApp outreach (expiry reminders, Day 1/7/21 check-ins, 7-day absence nudges), nightly 21:00 IST owner email reports with tap-to-send wa.me links, global error alerts, and public member opt-out handling.",
-      technologies: ["n8n", "WhatsApp Automation", "Google Sheets", "React", "Vite", "JavaScript", "Webhooks", "Asia/Kolkata Cron"],
+      id: 'gym-whatsapp-n8n',
+      title: 'Gym WhatsApp Automation System (n8n)',
+      category: 'n8n Automation',
+      period: 'Nov 2026',
+      role: 'Automation & Full-Stack Developer',
+      metricPill: '7 n8n Workflows',
+      diagramType: 'n8n-gym',
+      description:
+        'Automated gym operations and WhatsApp member retention platform built with 7 modular n8n workflows, Google Sheets schemas, and a React + Vite Command Center UI.',
+      problem:
+        'Local gyms lose recurring renewals when attendance tracking, expiry follow-ups, and owner reporting rely on manual spreadsheets and ad-hoc messaging.',
+      architecture:
+        '7 decoupled n8n workflows (form triggers, cron schedules, Google Sheets data store, WhatsApp & Gmail nodes, global Error Trigger) paired with a 6-view React 19 + Vite Command Center UI.',
+      technologies: ['n8n', 'React', 'Vite', 'Google Sheets', 'WhatsApp API', 'Webhooks'],
       highlights: [
-        "7 production-ready n8n workflows automating onboarding, check-in expiry warnings, renewals, opt-outs, and global error alerts",
-        "Scheduled 19:00 IST WhatsApp retention engine covering expiry reminders, Day 1/7/21 milestones, and 7-day absence follow-ups",
-        "Nightly 21:00 IST owner summary email report with direct tap-to-send wa.me links for quick member outreach",
-        "React 19 + Vite Command Center UI with Dashboard, Members, Front Desk, WhatsApp Queue, Owner Report & Settings views"
+        '7 modular workflows covering onboarding, check-in expiry warnings, renewal extensions, opt-outs, and global error alerts',
+        'Scheduled 19:00 IST retention engine triggering expiry reminders, Day 1/7/21 check-ins, and 7-day absence nudges',
+        'Nightly 21:00 IST owner summary email digest with direct tap-to-send wa.me follow-up links',
+        'React 19 + Vite Command Center with Dashboard, Members, Front Desk, WhatsApp Queue, Owner Report, and Settings views',
       ],
-      githubUrl: "https://github.com/reddyvinay0612/Gym-WhatsApp-Automation-Using-n8n",
-      featured: true
+      githubUrl: 'https://github.com/reddyvinay0612/Gym-WhatsApp-Automation-Using-n8n',
     },
     {
-      id: "smart-hotel-qr-n8n",
-      title: "Smart Hotel QR & Workflow Automation System (n8n)",
-      category: "n8n Workflow Automation",
-      period: "Nov 2026",
-      role: "System Architect & Developer",
-      statusBadge: "6 n8n Workflows",
-      description: "Contactless QR hospitality platform replacing manual hotel registers and fragmented guest communication with 6 event-driven n8n workflows across lodge, dining, kitchen, and billing.",
-      longDescription: "Contactless, mobile-first hospitality management platform combining React, a Node.js webhook proxy server, QR code generation, and 6 event-driven n8n workflows. Digitizes room & multi-guest table QR ordering, role-gated operations portals (Guest, Reception, Kitchen, Waiter, Admin, Owner), live room-service routing, reception GST billing, negative feedback escalation, and automated nightly owner operational summaries.",
-      technologies: ["n8n", "Node.js", "React", "QR Code", "Webhooks", "Vite", "Role-Based Auth", "Event-Driven Workflows"],
+      id: 'smart-hotel-qr-n8n',
+      title: 'Smart Hotel QR & Workflow Automation System (n8n)',
+      category: 'n8n Automation',
+      period: 'Nov 2026',
+      role: 'System Architect & Developer',
+      metricPill: '6 n8n Workflows',
+      diagramType: 'n8n-hotel',
+      description:
+        'Contactless QR hospitality platform replacing paper registers with 6 event-driven n8n webhook workflows across room bookings, dining, kitchen, billing, and feedback.',
+      problem:
+        'Small lodges and restaurants struggle with fragmented room-service requests, manual GST billing, split table orders, and delayed escalation of poor guest feedback.',
+      architecture:
+        'React 19 + QR code generator frontend communicating through a Node.js HMAC-authenticated webhook proxy (server.js) into 6 event-driven n8n workflows with Switch/If routing and SMTP/Gmail dispatch.',
+      technologies: ['n8n', 'Node.js', 'React', 'QR Code', 'Webhooks', 'HMAC Auth'],
       highlights: [
-        "6 event-driven n8n workflows orchestrating bookings, room-service routing, restaurant dining, GST billing, feedback escalation, and nightly owner summaries",
-        "Contactless QR ordering for lodge rooms and shared dining tables with instant kitchen and waiter dispatch",
-        "Role-gated portals (Reception, Kitchen, Waiter, Admin, Owner) secured via a custom Node.js webhook & session server",
-        "Automated feedback routing workflow escalating low ratings to management while guiding satisfied guests to review links"
+        '6 event-driven workflows: booking confirmation, room-service routing, GST billing, feedback escalation, nightly summary, and dining split receipts',
+        'Contactless QR ordering for lodge rooms and multi-guest restaurant tables with real-time kitchen & waiter dispatch',
+        'Role-gated staff portals (Guest, Reception, Kitchen, Waiter, Admin, Owner) secured by Node.js SHA-256/HMAC sessions',
+        'Automated low-rating escalation alerting management immediately while routing happy guests to review links',
       ],
-      githubUrl: "https://github.com/reddyvinay0612/Smart-Hotel-QR-Workflow-Automation-System-Using-n8n",
-      featured: true
+      githubUrl: 'https://github.com/reddyvinay0612/Smart-Hotel-QR-Workflow-Automation-System-Using-n8n',
     },
     {
-      id: "house-price-prediction",
-      title: "Bharat House Price Estimator",
-      category: "Machine Learning & XAI",
-      period: "Sept 2026",
-      role: "Full Stack & ML Architect",
-      statusBadge: "Champion R²: 98.94%",
-      description: "AI-powered Indian real estate valuation platform featuring 5-fold cross-validated XGBoost/GB models (R²=98.94%), TreeSHAP explainability, What-If sensitivity simulator, and bilingual AI assistance.",
-      longDescription: "An econometric property valuation and geospatial real estate intelligence platform built for Indian citizens, financial institutions, and urban planning authorities. Employs certified 5-fold cross-validated Gradient Boosting & XGBoost regressors delivering an R² of 98.94% and RMSE ₹9.73 Lakh on 13,320+ calibrated housing records. Includes TreeSHAP feature attributions ('Why This Price?'), real-time 300ms debounced sensitivity sliders with waterfall charts, interactive GIS choropleth maps, reducing-balance EMI/Rent financial crossover engines, and automated official PDF valuation certificates with QR code verification.",
-      technologies: ["React 18", "FastAPI", "Python", "Scikit-Learn", "XGBoost", "Tree SHAP", "Tailwind CSS", "GIS Leaflet", "Claude AI"],
+      id: 'camps-ml',
+      title: 'CAMPS-ML — Academic Monitoring & Early-Warning System',
+      category: 'ML & XAI',
+      period: 'Nov 2026',
+      role: 'Lead ML & Backend Engineer',
+      metricPill: '98% Test Accuracy',
+      diagramType: 'camps',
+      description:
+        'Institutional early-warning platform predicting student failure risk with 98% accuracy (XGBoost), forecasting SGPA trajectories (R² = 0.966), and generating TreeSHAP faculty interventions.',
+      problem:
+        'Technical colleges identify at-risk students only after semester finals, missing early signals across internal assessments (CIE IA1–IA3) and attendance.',
+      architecture:
+        'Flask 3.0 + SQLAlchemy backend integrating leakage-free SMOTE + XGBoost classification, Gradient Boosting regression, TreeSHAP feature attributions, RBAC portals, Docker, and pytest.',
+      technologies: ['Flask 3.0', 'XGBoost', 'TreeSHAP', 'SQLAlchemy', 'Docker', 'pytest'],
       highlights: [
-        "Certified ML Champion Regressor delivering R² = 98.94% and RMSE ₹9.73 Lakh on 13,320+ calibrated Indian housing records",
-        "TreeSHAP Explainable AI visualizing 'Why This Price?' feature contribution breakdowns with Simple & Expert views",
-        "Real-time 300ms debounced What-If sensitivity simulator with step-by-step waterfall charts",
-        "Interactive State-level GIS Choropleth Map, EMI buy-vs-rent amortization engine, and PDF valuation certificate generation"
+        'XGBoost classifier with leakage-free SMOTE and 5-fold cross-validation achieving 98% test accuracy on early failure detection',
+        'Next-semester SGPA trajectory regression engine achieving R² = 0.966 and MAE 0.28',
+        'TreeSHAP diagnostics translating model attributions into actionable faculty mentorship remarks',
+        'Full role-based access control (Admin, HoD, Faculty Mentor, Student), Docker support, and automated pytest coverage',
       ],
-      githubUrl: "https://github.com/reddyvinay0612/House-Price-Prediction",
-      featured: true
+      githubUrl: 'https://github.com/reddyvinay0612/Centralized-Academic-Monitoring-and-Prediction-System-Using-Machine-Learning',
     },
     {
-      id: "camps-ml",
-      title: "CAMPS-ML (Academic Monitoring & Early-Warning System)",
-      category: "Machine Learning & XAI",
-      period: "Nov 2026",
-      role: "Lead ML & Backend Engineer",
-      statusBadge: "98% Test Accuracy",
-      description: "Enterprise academic monitoring platform predicting student failure and dropout risk with 98% accuracy using XGBoost, forecasting next-term SGPA trajectories (R²=0.966), and generating TreeSHAP faculty interventions.",
-      longDescription: "An end-to-end institutional early-warning and academic monitoring platform designed for credit-based technical colleges (VTU/Autonomous/AICTE). Integrates continuous internal evaluations (CIE IA1–IA3), attendance, semester grades, and demographic data. Predicts student failure and dropout risk with 98% accuracy using XGBoost classification with leakage-free SMOTE, forecasts next-semester SGPA trajectories with Gradient Boosting regression (R²=0.966, MAE 0.28), and generates personalized TreeSHAP explanations to guide faculty mentorship and counseling interventions.",
-      technologies: ["Python 3.10+", "Flask 3.0", "XGBoost", "Gradient Boosting", "TreeSHAP", "SQLAlchemy", "Chart.js", "Docker", "Bootstrap 5"],
+      id: 'house-price-prediction',
+      title: 'Bharat House Price Estimator',
+      category: 'ML & XAI',
+      period: 'Sept 2026',
+      role: 'Full-Stack & ML Architect',
+      metricPill: 'R² = 98.94%',
+      diagramType: 'housing',
+      description:
+        'Indian real estate valuation platform combining 5-fold cross-validated XGBoost/GB models (R² = 98.94%, RMSE ₹9.73L on 13,320+ records), TreeSHAP waterfalls, and GIS maps.',
+      problem:
+        'Property valuations often act as opaque black boxes without transparent feature breakdowns, regional context, or financial sensitivity tools.',
+      architecture:
+        'React 18 + Tailwind CSS frontend consuming a FastAPI inference API backed by Scikit-Learn & XGBoost pipelines, TreeSHAP explainability, and Leaflet choropleth visualization.',
+      technologies: ['React 18', 'FastAPI', 'XGBoost', 'Scikit-Learn', 'TreeSHAP', 'GIS Leaflet'],
       highlights: [
-        "XGBoost Classifier with leakage-free SMOTE and 5-fold cross validation achieving 98% test accuracy in early failure detection",
-        "Continuous next-semester SGPA trajectory regression engine yielding R² = 0.966 with low MAE (0.28)",
-        "TreeSHAP Explainable AI diagnostics enabling faculty to generate targeted student intervention and counseling remarks",
-        "Comprehensive role-based access control (Admin, HoD, Faculty Mentor, Student) with automated audit reports, Dockerization, and 100% pytest test suite pass rate"
+        '5-fold cross-validated champion regressor achieving R² = 98.94% and RMSE ₹9.73 Lakh across 13,320+ housing records',
+        'TreeSHAP "Why This Price?" waterfall breakdown with Simple and Expert inspection modes',
+        'Real-time 300ms debounced What-If sensitivity simulator and buy-vs-rent EMI amortization engine',
+        'Interactive state-level GIS choropleth map and automated PDF valuation certificate export',
       ],
-      githubUrl: "https://github.com/reddyvinay0612/Centralized-Academic-Monitoring-and-Prediction-System-Using-Machine-Learning",
-      featured: true
+      githubUrl: 'https://github.com/reddyvinay0612/House-Price-Prediction',
     },
     {
-      id: "fintech-security",
-      title: "AI-Driven Fraud Prevention | FinTech HackFest",
-      category: "FinTech & AI Security",
-      period: "July 2026",
-      statusBadge: "Next-Gen Defense",
-      description: "Pioneering financial security system addressing biometric spoofing by Agentic AI that mimics human speech, typing patterns, and biometric navigation.",
-      longDescription: "Traditional financial security methods (passwords, 2FA, facial recognition) are becoming vulnerable to Agentic AI capable of mimicking human voice, keystrokes, and biometric gestures. Built a preventive security layer that detects synthetic biometric signals and halts fraud prior to fund transfer.",
-      technologies: ["Agentic AI", "Python", "Biometric Fraud Analysis", "FinTech Security"],
+      id: 'ecowatt-ai',
+      title: 'EcoWatt AI — Smart Energy & Carbon Optimization System',
+      category: 'ML & XAI',
+      period: 'Ongoing Major Project',
+      role: 'Full-Stack & Deep Learning',
+      metricPill: 'PyTorch CNN-LSTM',
+      diagramType: 'ecowatt',
+      description:
+        'Residential energy management system tracking live consumption, flagging load anomalies, and forecasting electricity usage using a hybrid PyTorch CNN-LSTM architecture.',
+      problem:
+        'Households lack real-time visibility into appliance-level load spikes, peak-tariff exposure, and resulting carbon footprints.',
+      architecture:
+        'FastAPI backend serving trained PyTorch CNN-LSTM sequence models and anomaly checks to a React + Vite + Axios telemetry dashboard.',
+      technologies: ['FastAPI', 'PyTorch', 'CNN-LSTM', 'React', 'Vite', 'Keras'],
       highlights: [
-        "Pre-transaction active threat detection",
-        "Agentic AI voice & keystroke mimicry counter-measures",
-        "Proactive transaction blocking before fund transfers"
+        'Hybrid CNN-LSTM architecture capturing both local load patterns and multi-step temporal seasonality',
+        'Real-time consumption monitoring with automated anomaly alerts for unexpected demand spikes',
+        'Appliance-level carbon footprint estimation and tariff-aware cost reduction insights',
       ],
-      featured: true
+      githubUrl: 'https://github.com/reddyvinay0612/EcoWatt-Smart-Grid-System',
     },
     {
-      id: "student-resource-hub",
-      title: "Student Resource Hub",
-      category: "Full Stack & AI",
-      period: "Nov 2024",
-      role: "Team Lead",
-      statusBadge: "Hackathon Winner",
-      description: "Collaborative educational platform with secure user auth, study material repository, and an adaptive AI chatbot for interactive learning.",
-      longDescription: "Led a software team to build a web platform streamlining access to study materials. Features role-based access, upload/download capabilities, and an integrated AI assistant that adapts explanation styles to student comprehension.",
-      technologies: ["HTML", "CSS", "JavaScript", "SQL Database", "AI Chatbot API"],
+      id: 'fintech-fraud-prevention',
+      title: 'AI-Driven Fraud Prevention | FinTech HackFest',
+      category: 'Full-Stack & AI',
+      period: 'July 2026',
+      role: 'Hackathon Prototype',
+      metricPill: '36-Hr National Hack',
+      diagramType: 'fintech',
+      description:
+        'Proactive pre-transaction security prototype countering Agentic AI mimicking human voice, typing cadence, and navigation to bypass passwords, 2FA, and facial auth.',
+      problem:
+        'Traditional authentication (passwords, OTP/2FA, static biometrics) is increasingly vulnerable to synthetic mimicry orchestrated by autonomous Agentic AI.',
+      architecture:
+        'End-to-end hackathon prototype combining behavioral anomaly scoring, backend transaction hold logic, and a monitoring interface that flags spoofed sessions prior to transfer.',
+      technologies: ['Python', 'Agentic AI Defense', 'Biometric Analysis', 'FinTech Security'],
       highlights: [
-        "Served as Team Lead coordinating UI & backend integration",
-        "Integrated interactive adaptive AI Chatbot for 24/7 learning support",
-        "Organized study materials with instant search & filter"
+        'Prototyped in a 36-hour national-level hackathon at NMAMIT, Karkala',
+        'Pre-transfer risk evaluation layer checking synthetic voice & keystroke cadence signals',
+        'Transaction hold & verification workflow designed to stop fraud before funds settle',
       ],
-      featured: true
     },
     {
-      id: "skin-analyzer",
-      title: "AI Skin Condition Analyzer & Skincare Recommendation",
-      category: "Deep Learning & Computer Vision",
-      period: "Completed",
-      statusBadge: "Computer Vision",
-      description: "AI-based web app detecting skin conditions from facial images using CNNs, OpenCV, MediaPipe, and Flask to deliver personalized skincare regimens.",
-      longDescription: "Developed a computer vision system that extracts facial regions using OpenCV and MediaPipe landmark detection, passes cropped regions into a Convolutional Neural Network (CNN) trained with Keras/TensorFlow, and presents custom treatment suggestions via a Flask web dashboard.",
-      technologies: ["Python", "TensorFlow / Keras", "CNN", "OpenCV", "MediaPipe", "Flask"],
+      id: 'skin-analyzer',
+      title: 'AI Skin Condition Analyzer & Skincare Recommendations',
+      category: 'ML & XAI',
+      period: 'Completed',
+      role: 'ML & Flask Developer',
+      metricPill: '75% CNN Accuracy',
+      diagramType: 'skin',
+      description:
+        'Computer vision web app classifying skin conditions from facial images using TensorFlow/Keras CNNs (75% accuracy), OpenCV, MediaPipe, and Flask.',
+      problem:
+        'Users often lack accessible preliminary screening to map visible facial skin indicators to structured skincare routines.',
+      architecture:
+        'OpenCV and MediaPipe facial landmark preprocessing feeding cropped facial regions into a Keras/TensorFlow CNN served through a Flask web application.',
+      technologies: ['Python', 'TensorFlow / Keras', 'CNN', 'OpenCV', 'MediaPipe', 'Flask'],
       highlights: [
-        "Facial feature & landmark extraction using MediaPipe & OpenCV",
-        "High-accuracy CNN model for multi-condition classification",
-        "Personalized skincare regimen recommendation engine"
+        'Automated facial landmark & region-of-interest extraction via OpenCV and MediaPipe',
+        'Custom-trained TensorFlow/Keras CNN achieving 75% multi-condition classification accuracy',
+        'Flask web dashboard delivering predictions alongside tailored skincare recommendations',
       ],
-      featured: true
     },
     {
-      id: "smart-energy",
-      title: "Smart Energy & Carbon Emission Optimization System",
-      category: "AI & Sustainability",
-      period: "Ongoing Major Project",
-      statusBadge: "Major Project",
-      description: "AI energy management platform monitoring electricity usage in real-time, predicting appliance carbon emissions, and rendering cost reduction insights.",
-      longDescription: "Ongoing major engineering project building an intelligent dashboard for real-time energy monitoring. Utilizes machine learning models to forecast future power spikes, calculates appliance-level carbon footprints, and suggests smart automated energy saving strategies.",
-      technologies: ["Python", "Machine Learning", "Data Analytics", "Interactive Dashboard", "IoT Data Stream"],
+      id: 'student-resource-hub',
+      title: 'Student Resource Hub',
+      category: 'Full-Stack & AI',
+      period: 'Nov 2024',
+      role: 'Team Lead (4 Members)',
+      metricPill: 'Team Lead',
+      diagramType: 'resource-hub',
+      description:
+        'Collaborative student portal with authentication, categorized study material upload/download, and an integrated AI chatbot for adaptive learning.',
+      problem:
+        'College peers lacked a centralized, searchable repository for verified notes combined with instant concept explanations.',
+      architecture:
+        'HTML/CSS/JavaScript frontend connected to SQL-backed authentication and file storage, plus an adaptive AI chatbot endpoint.',
+      technologies: ['HTML5', 'CSS3', 'JavaScript', 'SQL', 'AI Chatbot API'],
       highlights: [
-        "Real-time electricity monitoring & analytics dashboard",
-        "ML usage prediction models to curb energy spikes",
-        "Appliance-level carbon footprint estimation & cost reduction tips"
+        'Led a 4-member engineering team via GitHub across UI, backend routes, and database schema',
+        'Implemented user login, organized study material upload/download, and search filtering',
+        'Integrated an interactive AI chatbot adapting explanations to student queries',
       ],
-      featured: true
-    }
+    },
   ] as Project[],
 
-  techStackBadges: [
-    // Row 1
-    { name: "C", category: "Languages", bgColor: "#00599C", textColor: "#FFFFFF", iconSymbol: "C" },
-    { name: "CSS3", category: "Languages", bgColor: "#1572B6", textColor: "#FFFFFF", iconSymbol: "CSS3" },
-    { name: "JAVA", category: "Languages", bgColor: "#ED8B00", textColor: "#FFFFFF", iconSymbol: "☕" },
-    { name: "JAVASCRIPT", category: "Languages", bgColor: "#F7DF1E", textColor: "#000000", iconSymbol: "JS" },
-    { name: "PYTHON", category: "Languages", bgColor: "#3776AB", textColor: "#FFFFFF", iconSymbol: "🐍" },
-    { name: "HTML5", category: "Languages", bgColor: "#E34F26", textColor: "#FFFFFF", iconSymbol: "5" },
-    { name: "FIREBASE", category: "Cloud & DB", bgColor: "#039BE5", textColor: "#FFFFFF", iconSymbol: "🔥" },
-    { name: "AWS", category: "Cloud & DB", bgColor: "#FF9900", textColor: "#000000", iconSymbol: "☁" },
-    { name: "ANGULAR.JS", category: "Frontend", bgColor: "#DD0031", textColor: "#FFFFFF", iconSymbol: "A" },
+  timeline: [
+    {
+      id: 'edu-pesitm',
+      type: 'Education',
+      title: 'B.E. in Computer Science and Design',
+      organization: 'PES Institute of Technology and Management (VTU)',
+      location: 'Shivamogga, Karnataka',
+      period: '2023 – June 2027 (Expected)',
+      summary: 'Final-year undergraduate specializing in software engineering, AI/ML, and human-centered design. GPA: 7.65 / 10.00 (no backlogs).',
+      details: [
+        'Coursework: Data Structures & Algorithms, Object-Oriented Programming, Object-Oriented Design, DBMS, Web Technologies',
+        'Concentrations: Technology and Design',
+      ],
+    },
+    {
+      id: 'exp-bosch',
+      type: 'Training',
+      title: 'Industrial Immersion — Industry 4.0 & IoT',
+      organization: 'BOSCH Vocational Center (with V V Technologies)',
+      location: 'Bengaluru, Karnataka',
+      period: '7 Days Intensive',
+      summary: 'Hands-on industrial skill development training in Industry 4.0 connected manufacturing, sensor networks, and smart automation.',
+      details: [
+        'Analyzed real-time connected industrial automation workflows and IoT telemetry architectures',
+      ],
+    },
+    {
+      id: 'exp-iisc',
+      type: 'Visit',
+      title: 'High-Performance Computing Industrial Visit',
+      organization: 'Supercomputer Education and Research Centre (SERC), IISc',
+      location: 'Bengaluru, Karnataka',
+      period: 'Industrial Visit',
+      summary: 'Explored supercomputing cluster architecture, parallel compute infrastructure, and large-scale scientific workloads.',
+      details: [
+        'Studied HPC hardware topologies and research computing applications',
+      ],
+    },
+    {
+      id: 'hack-all',
+      type: 'Hackathon',
+      title: 'Competitive Hackathons & Team Leadership',
+      organization: 'NMAMIT Karkala · MCE Hassan · JNNCE Shivamogga',
+      location: 'Karnataka, India',
+      period: '2024 – 2026',
+      summary: 'Competed across 3 regional & national hackathons and led a 4-member team building full-stack and FinTech AI prototypes under strict sprint deadlines.',
+      details: [
+        "HackFest 26' (NMAMIT, Karkala — 36-Hr National Hackathon): Prototyped Agentic AI fraud prevention",
+        'MCE Hassan State-Level 6-Hr Hackathon (Nov 2024): Rapid sustainability & DevOps prototyping',
+        'Student Resource Hub Hackathon (Nov 2024) & Sigma 2024 (JNNCE, Shivamogga): Led 4-person engineering sprint',
+      ],
+    },
+  ] as TimelineEntry[],
 
-    // Row 2
-    { name: "DJANGO", category: "Backend", bgColor: "#092E20", textColor: "#FFFFFF", iconSymbol: "dj" },
-    { name: "FASTAPI", category: "Backend", bgColor: "#009688", textColor: "#FFFFFF", iconSymbol: "⚡" },
-    { name: "EXPRESS.JS", category: "Backend", bgColor: "#1C1C1C", textColor: "#FFFFFF", iconSymbol: "ex" },
-    { name: "NODE.JS", category: "Backend", bgColor: "#339933", textColor: "#FFFFFF", iconSymbol: "⬢" },
-    { name: "REACT", category: "Frontend", bgColor: "#20232A", textColor: "#61DAFB", iconSymbol: "⚛" },
-    { name: "MYSQL", category: "Cloud & DB", bgColor: "#4479A1", textColor: "#FFFFFF", iconSymbol: "🐬" },
-    { name: "MONGODB", category: "Cloud & DB", bgColor: "#47A248", textColor: "#FFFFFF", iconSymbol: "🍃" },
-
-    // Row 3
-    { name: "SUPABASE", category: "Cloud & DB", bgColor: "#3ECF8E", textColor: "#000000", iconSymbol: "⚡" },
-    { name: "SQLITE", category: "Cloud & DB", bgColor: "#003B57", textColor: "#FFFFFF", iconSymbol: "🗄" },
-    { name: "FIGMA", category: "Frontend", bgColor: "#F24E1E", textColor: "#FFFFFF", iconSymbol: "❖" },
-    { name: "MATPLOTLIB", category: "AI & Data", bgColor: "#11557C", textColor: "#FFFFFF", iconSymbol: "📊" },
-    { name: "PANDAS", category: "AI & Data", bgColor: "#150458", textColor: "#FFFFFF", iconSymbol: "🐼" },
-    { name: "NUMPY", category: "AI & Data", bgColor: "#013243", textColor: "#4DABCF", iconSymbol: "🔢" },
-    { name: "PYTORCH", category: "AI & Data", bgColor: "#EE4C2C", textColor: "#FFFFFF", iconSymbol: "🔥" },
-
-    // Row 4
-    { name: "SCIKIT-LEARN", category: "AI & Data", bgColor: "#F7931E", textColor: "#FFFFFF", iconSymbol: "⚙" },
-    { name: "GITHUB", category: "Tools", bgColor: "#181717", textColor: "#FFFFFF", iconSymbol: "🐙" }
-  ] as TechBadge[],
-
-  skillCategories: [
+  skillGroups: [
     {
-      title: "Core Programming Languages",
-      iconName: "Code",
+      title: 'Languages',
+      skills: ['Python', 'Java', 'C', 'JavaScript', 'TypeScript', 'HTML5 / CSS3'],
+    },
+    {
+      title: 'Frontend',
+      skills: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Bootstrap'],
+    },
+    {
+      title: 'Backend & APIs',
+      skills: ['Node.js', 'FastAPI', 'Flask', 'Express.js', 'REST APIs', 'SQLAlchemy'],
+    },
+    {
+      title: 'Automation',
       skills: [
-        { name: "Python", level: 95 },
-        { name: "Java", level: 90 },
-        { name: "JavaScript", level: 92 },
-        { name: "C", level: 88 },
-        { name: "HTML5 & CSS3", level: 96 }
-      ]
+        'n8n Workflow Automation',
+        'Webhooks',
+        'Scheduled Cron Workflows',
+        'Google Sheets & WhatsApp',
+      ],
     },
     {
-      title: "Frontend & UI/UX Frameworks",
-      iconName: "Layout",
+      title: 'AI / ML & Vision',
       skills: [
-        { name: "React", level: 94 },
-        { name: "Angular.js", level: 82 },
-        { name: "Figma UI/UX Design", level: 90 },
-        { name: "Tailwind CSS & Framer Motion", level: 95 },
-        { name: "Modern Web Interfaces", level: 92 }
-      ]
+        'PyTorch',
+        'TensorFlow / Keras',
+        'XGBoost',
+        'Scikit-Learn',
+        'TreeSHAP (XAI)',
+        'CNN-LSTM',
+        'OpenCV',
+        'MediaPipe',
+        'Pandas & NumPy',
+      ],
     },
     {
-      title: "Backend & Server Architecture",
-      iconName: "Cpu",
-      skills: [
-        { name: "Node.js & Express.js", level: 92 },
-        { name: "FastAPI & RESTful APIs", level: 90 },
-        { name: "Django Web Framework", level: 86 },
-        { name: "Flask Microframework", level: 88 }
-      ]
+      title: 'Databases & Tooling',
+      skills: ['MySQL', 'SQLite', 'MongoDB', 'Docker', 'Git', 'GitHub', 'pytest', 'VS Code', 'Figma'],
     },
-    {
-      title: "AI, Machine Learning & Data Science",
-      iconName: "BrainCircuit",
-      skills: [
-        { name: "PyTorch & Deep Learning", level: 88 },
-        { name: "Scikit-Learn & XGBoost", level: 95 },
-        { name: "Pandas & NumPy", level: 94 },
-        { name: "Matplotlib Data Visualizations", level: 90 },
-        { name: "TreeSHAP (Explainable AI)", level: 92 }
-      ]
-    },
-    {
-      title: "Databases & Cloud Platforms",
-      iconName: "Database",
-      skills: [
-        { name: "MySQL & Relational DBs", level: 92 },
-        { name: "MongoDB NoSQL", level: 88 },
-        { name: "Supabase & Firebase", level: 90 },
-        { name: "SQLite Embedded", level: 92 },
-        { name: "AWS Cloud Infrastructure", level: 85 }
-      ]
-    },
-    {
-      title: "Developer Tools & Version Control",
-      iconName: "Wrench",
-      skills: [
-        { name: "GitHub & Version Control", level: 96 },
-        { name: "Git Workflow & Branching", level: 95 },
-        { name: "Docker Containerization", level: 85 },
-        { name: "API Testing & Deployment", level: 90 }
-      ]
-    }
-  ] as SkillCategory[],
-
-  eventsAndVisits: [
-    {
-      title: "NMAMIT, Karkala",
-      category: "Hackathon",
-      organization: "NMAM Institute of Technology",
-      duration: "36 Hours",
-      description: "Participated in a 36-hour National-Level Hackathon presenting the FinTech Security project.",
-      badge: "National Level"
-    },
-    {
-      title: "MCE, Hassan",
-      category: "Hackathon",
-      organization: "Malnad College of Engineering",
-      duration: "6 Hours",
-      description: "Developed solutions targeting sustainability and resource allocation in competitive team sprints.",
-      badge: "Zonal Hack"
-    },
-    {
-      title: "Infosys Campus Connect",
-      category: "Industrial Visit",
-      organization: "Infosys Development Center, Mysuru",
-      duration: "1 Day",
-      description: "Engaged directly with enterprise architectures, distributed delivery pipelines, and production QA methodologies.",
-      badge: "Corporate Insight"
-    },
-    {
-      title: "Full Stack Web Development",
-      category: "Development Program",
-      organization: "Professional Training Initiative",
-      duration: "1 Month Intensive",
-      description: "Mastered end-to-end full stack architecture including frontend layouts, database pipelines, and API integrations.",
-      badge: "Full Stack"
-    }
-  ] as EventItem[],
+  ] as SkillGroup[],
 
   certifications: [
     {
-      id: "bosch-industry-iot",
-      title: "Industrial Immersion on I4.0 Solutions & IoT",
-      issuer: "Bosch Limited",
-      partner: "V V Technologies • Bosch Vocational Center",
-      period: "7 Days Intensive",
-      date: "Nov 2024",
-      description: "Successfully completed Skill Development Training in Industrial immersion on Industry 4.0 solutions and IoT at Bosch Vocational Center, analyzing real-time connected industrial automation systems and sensor networks.",
-      image: "/certificates/cert-bosch-iot.jpg",
-      skills: ["Industry 4.0", "Industrial IoT", "Smart Automation", "Embedded Sensors", "System Architecture"],
-      verificationBadge: "Verified by Bosch L&D"
+      id: 'bosch-industry-iot',
+      title: 'Industrial Immersion on I4.0 Solutions & IoT',
+      issuer: 'Bosch Limited',
+      partner: 'V V Technologies • Bosch Vocational Center',
+      period: '7 Days Intensive',
+      date: 'Nov 2024',
+      description:
+        'Skill Development Training in Industrial immersion on Industry 4.0 solutions and IoT at Bosch Vocational Center, Bengaluru.',
+      image: '/certificates/cert-bosch-iot.jpg',
+      skills: ['Industry 4.0', 'Industrial IoT', 'Smart Automation', 'Embedded Sensors'],
+      verificationBadge: 'Verified by Bosch L&D',
     },
     {
-      id: "fullstack-mindenious",
-      title: "Full Stack Web Development",
-      issuer: "Mindenious",
-      partner: "#startupindia • ISO 9001:2015 • MSME • Wipro DICE ID",
-      period: "05-Apr-2025 to 04-May-2025",
-      date: "May 2025",
-      credentialId: "MIND-TRN-25E086",
-      description: "Successfully completed intensive professional training in Full Stack Web Development demonstrating diligence, active participation, and innovation across modern React interfaces, REST APIs, and database connectivity.",
-      image: "/certificates/cert-mindenious-fullstack.jpg",
-      skills: ["React.js", "Node.js", "Express", "RESTful APIs", "SQL", "Frontend UI"],
-      verificationBadge: "Verified by Wipro DICE ID"
+      id: 'fullstack-mindenious',
+      title: 'Full Stack Web Development',
+      issuer: 'Mindenious',
+      partner: '#startupindia • ISO 9001:2015 • MSME • Wipro DICE ID',
+      period: '05-Apr-2025 to 04-May-2025',
+      date: 'May 2025',
+      credentialId: 'MIND-TRN-25E086',
+      description:
+        'Intensive training across modern React interfaces, Node.js/Express REST APIs, and SQL database connectivity.',
+      image: '/certificates/cert-mindenious-fullstack.jpg',
+      skills: ['React.js', 'Node.js', 'Express', 'REST APIs', 'SQL'],
+      verificationBadge: 'Verified by Wipro DICE ID',
     },
     {
-      id: "nitte-hackfest",
+      id: 'nitte-hackfest',
       title: "HackFest 26' (36-Hour National Hackathon)",
-      issuer: "NMAM Institute of Technology",
-      partner: "NITTE Deemed to be University • Finite Loop Club",
-      period: "17-19 April 2026",
-      date: "Apr 2026",
-      description: "Participated in HackFest 26', an intensive 36-hour national-level hackathon, demonstrating dedication, creativity, collaborative problem-solving, and innovative engineering solutions within a rapid sprint timeframe.",
-      image: "/certificates/cert-nitte-hackfest.jpg",
-      skills: ["FinTech Hackathon", "Collaborative Problem Solving", "Rapid Prototyping", "Teamwork", "Critical Thinking"],
-      verificationBadge: "Verified by NMAMIT & Finite Loop"
+      issuer: 'NMAM Institute of Technology',
+      partner: 'NITTE Deemed to be University • Finite Loop Club',
+      period: '17–19 April 2026',
+      date: 'Apr 2026',
+      description:
+        "36-hour national-level hackathon sprint building real-time engineering solutions under rapid team execution.",
+      image: '/certificates/cert-nitte-hackfest.jpg',
+      skills: ['FinTech Hackathon', 'Rapid Prototyping', 'Team Collaboration'],
+      verificationBadge: 'Verified by NMAMIT & Finite Loop',
     },
     {
-      id: "mce-hackathon",
-      title: "State-Level 6-Hour Hackathon",
-      issuer: "Malnad College of Engineering (MCE Hassan)",
-      partner: "Team DevOps • Affiliated to VTU Belagavi",
-      period: "22nd November 2024",
-      date: "Nov 2024",
-      description: "Actively participated in the State-Level Hackathon conducted by Team DevOps, demonstrating exceptional technical execution, innovative algorithmic thinking, and collaborative engineering under rapid sprint conditions.",
-      image: "/certificates/cert-malnad-hackathon.jpg",
-      skills: ["Hackathon Sprint", "DevOps Integration", "Rapid Prototyping", "Team Leadership"],
-      verificationBadge: "Verified by MCE Hassan"
+      id: 'mce-hackathon',
+      title: 'State-Level 6-Hour Hackathon',
+      issuer: 'Malnad College of Engineering (MCE Hassan)',
+      partner: 'Team DevOps • Affiliated to VTU Belagavi',
+      period: '22 November 2024',
+      date: 'Nov 2024',
+      description:
+        'State-level 6-hour sprint conducted by Team DevOps targeting rapid algorithmic and DevOps prototyping.',
+      image: '/certificates/cert-malnad-hackathon.jpg',
+      skills: ['Hackathon Sprint', 'DevOps Integration', 'Rapid Prototyping'],
+      verificationBadge: 'Verified by MCE Hassan',
     },
     {
-      id: "pesitm-java-enterprise",
-      title: "Java for Enterprise: Developing Robust Solutions",
-      issuer: "PES Institute of Technology & Management",
-      partner: "PraloTech Solutions LLP, Bangalore",
-      period: "24-Oct-2024 to 26-Oct-2024",
-      date: "Oct 2024",
-      description: "Completed Student Development Program conducted by Dept of CSD & Dept of CSE (Data Science) in association with PraloTech Solutions, focusing on enterprise Java patterns, OOP architectures, and scalable software solutions.",
-      image: "/certificates/cert-pesitm-java.jpg",
-      skills: ["Java Enterprise", "OOP Principles", "Software Architecture", "Robust Backend Systems"],
-      verificationBadge: "Verified by PESITM & PraloTech"
+      id: 'pesitm-java-enterprise',
+      title: 'Java for Enterprise: Developing Robust Solutions',
+      issuer: 'PES Institute of Technology & Management',
+      partner: 'PraloTech Solutions LLP, Bangalore',
+      period: '24–26 October 2024',
+      date: 'Oct 2024',
+      description:
+        '3-day Student Development Program covering enterprise Java patterns, OOP architecture, and scalable backends.',
+      image: '/certificates/cert-pesitm-java.jpg',
+      skills: ['Java Enterprise', 'OOP Principles', 'Backend Systems'],
+      verificationBadge: 'Verified by PESITM & PraloTech',
     },
     {
-      id: "pesitm-cybersecurity",
-      title: "Unlocking Cybersecurity: Basics to Advanced Techniques",
-      issuer: "PES Institute of Technology & Management",
-      partner: "Cybersena (R&D) India Pvt Ltd, Belagavi",
-      period: "28-Apr-2025 to 29-Apr-2025",
-      date: "Apr 2025",
-      credentialId: "USN: 4PM23CG058",
-      description: "Student Development Program covering network defense fundamentals, ethical hacking methodology, vulnerability scanning, penetration testing techniques, and proactive biometric security countermeasures.",
-      image: "/certificates/cert-pesitm-cybersecurity.jpg",
-      skills: ["Cybersecurity", "Network Defenses", "Penetration Testing", "Threat Mitigation", "InfoSec"],
-      verificationBadge: "Verified by Cybersena R&D"
-    }
-  ] as Certification[]
+      id: 'pesitm-cybersecurity',
+      title: 'Unlocking Cybersecurity: Basics to Advanced Techniques',
+      issuer: 'PES Institute of Technology & Management',
+      partner: 'Cybersena (R&D) India Pvt Ltd, Belagavi',
+      period: '28–29 April 2025',
+      date: 'Apr 2025',
+      credentialId: 'USN: 4PM23CG058',
+      description:
+        '2-day Student Development Program covering network defense fundamentals, vulnerability scanning, and threat mitigation.',
+      image: '/certificates/cert-pesitm-cybersecurity.jpg',
+      skills: ['Cybersecurity', 'Network Defense', 'Threat Mitigation'],
+      verificationBadge: 'Verified by Cybersena R&D',
+    },
+  ] as Certification[],
 };

@@ -1,64 +1,51 @@
-import React, { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Projects } from './components/Projects';
+import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
 import { Certifications } from './components/Certifications';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
-import { Preloader } from './components/Preloader';
 
 export const App: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(true);
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+  }, [isDark]);
 
   return (
-    <>
-      {/* 1. CINEMATIC PRELOADER */}
-      <AnimatePresence mode="wait">
-        {isLoading && (
-          <Preloader onComplete={() => setIsLoading(false)} />
-        )}
-      </AnimatePresence>
-
-      {/* 2. PORTFOLIO WEBSITE CONTENT - CLYDE THEME */}
-      <div className="relative min-h-screen bg-white text-[#212529] selection:bg-[#3b82a6] selection:text-white font-sans overflow-x-hidden">
-        {/* Sticky Header Navbar */}
-        <Navbar onOpenResumeModal={() => setIsResumeModalOpen(true)} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-white dark:bg-[#0B1118] text-[#0F172A] dark:text-slate-100 font-sans antialiased">
+        <Navbar
+          onOpenResumeModal={() => setIsResumeModalOpen(true)}
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+        />
 
         <main>
-          {/* Hero Section */}
           <Hero onOpenResumeModal={() => setIsResumeModalOpen(true)} />
-
-          {/* About Section with Lanyard ID Badge & Clyde Profile Info Grid */}
           <About />
-
-          {/* Works / Projects Section (Interactive 3D Circular Gallery) */}
           <Projects />
-
-          {/* Skill Proficiency Section */}
+          <Experience />
           <Skills />
-
-          {/* Certificates Training Section */}
           <Certifications />
-
-          {/* Contact CTA Form Section */}
           <Contact />
         </main>
 
-        {/* Agency editorial Footer */}
         <Footer />
 
-        {/* PDF Resume Drawer Modal */}
         <ResumeModal
           isOpen={isResumeModalOpen}
           onClose={() => setIsResumeModalOpen(false)}
         />
       </div>
-    </>
+    </MotionConfig>
   );
 };
 

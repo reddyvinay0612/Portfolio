@@ -1,176 +1,119 @@
-'use client';
-
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
-import { ChevronDown, ArrowDown } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Download, Github, Linkedin } from 'lucide-react';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface HeroProps {
-  onOpenResumeModal?: () => void;
+  onOpenResumeModal: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = () => {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const container = heroRef.current;
-    if (!container) return;
-
-    const layersContainer = container.querySelector('[data-parallax-layers]');
-    if (!layersContainer) return;
-
-    // Timeline synced with scroll scrub
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-      }
-    });
-
-    const layers = [
-      { layer: '1', yPercent: 65 },
-      { layer: '2', yPercent: 48 },
-      { layer: '3', yPercent: 32 },
-      { layer: '4', yPercent: 10 },
-    ];
-
-    layers.forEach((l) => {
-      tl.to(
-        container.querySelectorAll(`[data-parallax-layer="${l.layer}"]`),
-        {
-          yPercent: l.yPercent,
-          ease: 'none',
-        },
-        0
-      );
-    });
-
-    // Lenis smooth scroll
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    lenis.on('scroll', ScrollTrigger.update);
-    const tickerCallback = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tickerCallback);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      ScrollTrigger.getAll().forEach((st) => st.kill());
-      gsap.ticker.remove(tickerCallback);
-      lenis.destroy();
-    };
-  }, []);
-
-  // Interactive 3D mouse parallax response
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const { clientX, clientY, currentTarget } = e;
-    const rect = currentTarget.getBoundingClientRect();
-    const x = (clientX - rect.left) / rect.width - 0.5;
-    const y = (clientY - rect.top) / rect.height - 0.5;
-    setMouseOffset({ x, y });
-  };
-
-  const handleMouseLeave = () => {
-    setMouseOffset({ x: 0, y: 0 });
-  };
+export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
+  const { personal, heroStats } = PORTFOLIO_DATA;
 
   return (
     <section
-      id="home"
-      ref={heroRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="parallax relative w-full h-screen min-h-[640px] max-h-[1400px] overflow-hidden bg-[#090b0e] select-none z-10 flex flex-col justify-between"
+      id="top"
+      className="relative bg-white dark:bg-[#0B1118] border-b border-[#E2E8F0] dark:border-slate-800/90 overflow-hidden"
     >
-      <div className="parallax__header relative w-full h-full">
-        <div className="parallax__visuals relative w-full h-full overflow-hidden">
-          <div className="parallax__black-line-overflow absolute top-0 left-0 right-0 h-[2px] bg-black/60 z-30 pointer-events-none" />
+      {/* Subtle hairline dot grid */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none opacity-[0.45] dark:opacity-[0.18]"
+        style={{
+          backgroundImage: 'radial-gradient(#CBD5E1 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#EEF5F9]/70 to-transparent dark:from-[#2C6585]/10 pointer-events-none"
+      />
 
-          {/* 3D PARALLAX LAYERS */}
-          <div
-            data-parallax-layers
-            className="parallax__layers absolute inset-0 w-full h-full overflow-hidden"
-          >
-            {/* Layer 1: Moon & Night Sky (yPercent: 65) */}
-            <div
-              data-parallax-layer="1"
-              className="parallax__layer-wrapper absolute inset-0 w-full h-[145%] -top-[20%] transition-transform duration-300 ease-out pointer-events-none"
-              style={{
-                transform: `translate3d(${mouseOffset.x * -18}px, ${mouseOffset.y * -14}px, 0)`,
-              }}
-            >
-              <img
-                src="/osmo/layer1.webp"
-                loading="eager"
-                alt="Moonlit Sky"
-                className="parallax__layer-img w-full h-full object-cover object-center pointer-events-none select-none"
-              />
-            </div>
+      <div className="relative max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-24">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="max-w-3xl"
+        >
+          {/* Availability Pill */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF5F9] dark:bg-slate-800/80 border border-[#CBD5E1] dark:border-slate-700 text-[#1E4B63] dark:text-[#7CC4E8] text-xs font-mono font-medium mb-6">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span>{personal.availability}</span>
+          </div>
 
-            {/* Layer 2: Snowy Mountain Peak (yPercent: 48) */}
-            <div
-              data-parallax-layer="2"
-              className="parallax__layer-wrapper absolute inset-0 w-full h-[135%] -top-[16%] transition-transform duration-300 ease-out pointer-events-none"
-              style={{
-                transform: `translate3d(${mouseOffset.x * -28}px, ${mouseOffset.y * -20}px, 0)`,
-              }}
-            >
-              <img
-                src="/osmo/layer2.webp"
-                loading="eager"
-                alt="Snow Mountain"
-                className="parallax__layer-img w-full h-full object-cover object-center pointer-events-none select-none"
-              />
-            </div>
+          {/* Primary Headline */}
+          <h1 className="text-4xl sm:text-5xl md:text-[54px] font-extrabold tracking-[-0.03em] leading-[1.1] text-[#0F172A] dark:text-white">
+            {personal.displayName}
+            <span className="block mt-2 text-2xl sm:text-3xl md:text-[34px] font-semibold text-[#475569] dark:text-slate-300 leading-[1.25] tracking-[-0.02em]">
+              {personal.headline}
+            </span>
+          </h1>
 
-            {/* Layer 3: VINAYPRAKASH Bold Typography (yPercent: 32) - Directly replacing 'Parallax' */}
-            <div
-              data-parallax-layer="3"
-              className="parallax__layer-title absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none z-10 px-4 transition-transform duration-300 ease-out select-none"
-              style={{
-                transform: `translate3d(${mouseOffset.x * 20}px, ${mouseOffset.y * 15}px, 0)`,
-              }}
-            >
-              <h1 className="parallax__title text-[clamp(2.6rem,9vw,9.5rem)] font-black tracking-[-0.04em] text-[#121316] text-center uppercase leading-none font-sans drop-shadow-[0_2px_15px_rgba(0,0,0,0.5)] w-full select-none">
-                VINAYPRAKASH
-              </h1>
-            </div>
+          {/* Concise Intro */}
+          <p className="mt-6 text-base sm:text-lg text-[#475569] dark:text-slate-400 leading-relaxed max-w-2xl">
+            B.E. Computer Science &amp; Design student at PESITM Shivamogga, based in{' '}
+            <span className="text-[#0F172A] dark:text-slate-200 font-medium">
+              {personal.location}
+            </span>
+            . Focused on shipping reliable web software, calibrated ML models, and automated business workflows.
+          </p>
 
-            {/* Layer 4: Foreground Ridge with Vinay's Silhouette (yPercent: 10) - Stands in front of text */}
-            <div
-              data-parallax-layer="4"
-              className="parallax__layer-wrapper absolute inset-0 w-full h-[115%] -top-[5%] pointer-events-none z-20 transition-transform duration-300 ease-out"
-              style={{
-                transform: `translate3d(${mouseOffset.x * 40}px, ${mouseOffset.y * 28}px, 0)`,
-              }}
+          {/* CTAs + Social Icon Links */}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2C6585] hover:bg-[#1E4B63] text-white text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585] focus-visible:ring-offset-2"
             >
-              <img
-                src="/osmo/layer4-vinay.webp"
-                loading="eager"
-                alt="Vinayprakash on Ridge"
-                className="parallax__layer-img w-full h-full object-cover object-center pointer-events-none select-none"
-              />
+              <span>View Selected Work</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+
+            <button
+              type="button"
+              onClick={onOpenResumeModal}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-[#2C6585] text-[#0F172A] dark:text-slate-100 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585]"
+            >
+              <Download className="w-4 h-4 text-[#2C6585] dark:text-[#60A5CA]" />
+              <span>Download Resume</span>
+            </button>
+
+            <div className="flex items-center gap-2 pl-1">
+              <a
+                href={personal.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub Profile"
+                className="p-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white hover:border-[#2C6585] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585]"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+              <a
+                href={personal.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn Profile"
+                className="p-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white hover:border-[#2C6585] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585]"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
-          {/* Bottom Fade & Clean Osmo Citation / Scroll Cue */}
-          <div className="parallax__fade absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none z-25 flex flex-col items-center justify-end pb-4">
-            <div className="flex flex-col items-center gap-1 text-white/50 hover:text-white/80 transition-colors pointer-events-auto">
-              <span className="text-[10px] font-mono tracking-[0.28em] uppercase">Scroll to explore</span>
-              <ChevronDown className="w-4 h-4 text-[#3b82a6] animate-bounce" />
-            </div>
+          {/* Compact 3-Stat Strip */}
+          <div className="mt-12 pt-8 border-t border-[#E2E8F0] dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
+            {heroStats.map((stat) => (
+              <div key={stat.label}>
+                <div className="text-2xl font-bold text-[#0F172A] dark:text-white font-mono tracking-tight">
+                  {stat.value}
+                </div>
+                <div className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

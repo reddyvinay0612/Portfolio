@@ -1,162 +1,173 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { LiquidNavbar, NimbusIcons, LiquidNavItem } from './LiquidNavbar';
+import { Menu, X, Sun, Moon, FileText } from 'lucide-react';
 
 interface NavbarProps {
   onOpenResumeModal: () => void;
+  isDark: boolean;
+  onToggleTheme: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
-  const [scrolled, setScrolled] = useState(false);
+const NAV_ITEMS = [
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Credentials', href: '#credentials' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenResumeModal,
+  isDark,
+  onToggleTheme,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-
-  const navItems: LiquidNavItem[] = [
-    { label: 'Home', href: '#home', icon: NimbusIcons.home, fx: 'glow' },
-    { label: 'About', href: '#about', icon: NimbusIcons.user, fx: 'wave' },
-    { label: 'Projects', href: '#projects', icon: NimbusIcons.projects, fx: 'plane' },
-    { label: 'Skills', href: '#skills', icon: NimbusIcons.code, fx: 'pop' },
-    { label: 'Certifications', href: '#certifications', icon: NimbusIcons.certificate, fx: 'glow' },
-    { label: 'Contact', href: '#contact', icon: NimbusIcons.contact, fx: 'drop' },
-  ];
-
-  const activeIndex = Math.max(
-    0,
-    navItems.findIndex((item) => item.href === `#${activeSection}`)
-  );
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      // Scroll spy for active section
-      const scrollPos = window.scrollY + 120;
-      for (const item of navItems) {
-        if (!item.href) continue;
-        const sectionId = item.href.substring(1);
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const offsetTop = el.offsetTop;
-          const offsetHeight = el.offsetHeight;
-          if (scrollPos >= offsetTop && scrollPos < offsetTop + offsetHeight) {
-            setActiveSection(sectionId);
-          }
+      const scrollPos = window.scrollY + 140;
+      let current = '';
+      for (const item of NAV_ITEMS) {
+        const id = item.href.slice(1);
+        const el = document.getElementById(id);
+        if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
+          current = id;
         }
       }
+      setActiveSection(current);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-[50000] w-full transition-all duration-500 ease-out border-b border-transparent ${
-        scrolled 
-          ? 'py-2.5 bg-white/95 backdrop-blur-2xl border-neutral-200/80 shadow-sm' 
-          : 'py-5 bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        
-        {/* BRAND LOGO */}
-        <a href="#home" className="flex items-center text-2xl font-black tracking-tight text-[#000000] select-none">
-          Vinayprakash<span className="text-[#3b82a6]">.</span>
+    <header className="sticky top-0 z-50 w-full bg-white/85 dark:bg-[#0B1118]/85 backdrop-blur-md border-b border-[#E2E8F0] dark:border-slate-800/90 transition-colors">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Brand Wordmark */}
+        <a
+          href="#top"
+          className="text-lg font-bold tracking-tight text-[#0F172A] dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585] rounded-md px-1"
+        >
+          Vinayprakash<span className="text-[#2C6585] dark:text-[#60A5CA]">.</span>
         </a>
 
-        {/* CENTER NAVIGATION (DESKTOP) - LIQUID "WATERLINE" NAVBAR */}
-        <div className="hidden md:flex items-center justify-center">
-          <LiquidNavbar 
-            items={navItems}
-            active={activeIndex}
-            tone="light"
-            sound={true}
-            onChange={(idx, item) => {
-              if (item.href) {
-                const targetId = item.href.substring(1);
-                const el = document.getElementById(targetId);
-                if (el) {
-                  el.scrollIntoView({ behavior: 'smooth' });
-                }
-              }
-            }}
-          />
-        </div>
+        {/* Center Navigation (Desktop) */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.href.slice(1);
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585] ${
+                  isActive
+                    ? 'text-[#2C6585] dark:text-[#60A5CA] bg-[#EEF5F9] dark:bg-slate-800/70'
+                    : 'text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/40'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
 
-        {/* RIGHT CTA (DESKTOP) */}
-        <div className="hidden md:flex items-center gap-4">
+        {/* Right Actions (Desktop) */}
+        <div className="hidden md:flex items-center gap-2.5">
           <button
-            onClick={onOpenResumeModal}
-            title="View & Download Vinayprakash's Resume"
-            className="px-6 py-2 rounded-full text-xs font-mono font-bold tracking-wider uppercase border border-neutral-300 text-neutral-800 bg-[#f2f7fa] hover:bg-[#3b82a6] hover:text-white hover:border-[#3b82a6] transition-all hover:scale-105 active:scale-95 shadow-sm"
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Light mode' : 'Dark mode'}
+            className="p-2 rounded-lg border border-[#E2E8F0] dark:border-slate-700 text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white hover:bg-[#F7F9FB] dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585]"
           >
-            Resume
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
-          
+
+          <button
+            type="button"
+            onClick={onOpenResumeModal}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 hover:border-[#2C6585] hover:text-[#2C6585] dark:hover:text-[#60A5CA] text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585]"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Resume</span>
+          </button>
+
           <a
             href="#contact"
-            className="relative px-6 py-2 rounded-full text-xs font-mono font-bold tracking-wider uppercase text-white bg-[#3b82a6] hover:bg-[#2d6785] border border-[#3b82a6] transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#3b82a6]/30 active:scale-95 shadow-md shadow-[#3b82a6]/20"
+            className="px-4 py-1.5 rounded-lg bg-[#2C6585] hover:bg-[#1E4B63] text-white text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585] focus-visible:ring-offset-2"
           >
-            Hire Me
+            Contact
           </a>
         </div>
 
-        {/* MOBILE MENU TOGGLE */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-neutral-800 hover:text-black transition-colors z-[60000]"
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
-        </button>
+        {/* Mobile Actions */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="p-2 rounded-lg border border-[#E2E8F0] dark:border-slate-700 text-[#475569] dark:text-slate-300"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            className="p-2 rounded-lg border border-[#E2E8F0] dark:border-slate-700 text-[#0F172A] dark:text-white"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* MOBILE PANEL (Slide down full width, Clyde light theme) */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: '-100%' }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: '-100%' }}
-            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 w-full min-h-screen bg-white z-[40000] flex flex-col justify-center px-8 sm:px-16"
-          >
-            <div className="flex flex-col space-y-8">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-4xl sm:text-5xl font-black text-black hover:text-[#3b82a6] transition-colors duration-300 tracking-tighter"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-
-            <div className="mt-16 pt-8 border-t border-neutral-200 flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenResumeModal();
-                }}
-                className="px-8 py-4 rounded-full text-base font-bold text-black bg-[#f2f7fa] border border-neutral-300 text-center shadow-lg hover:scale-105 transition-transform"
-              >
-                View Resume
-              </button>
-              
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-8 py-4 rounded-full text-base font-bold text-white bg-[#3b82a6] hover:bg-[#2d6785] text-center shadow-xl hover:scale-105 transition-transform"
-              >
-                Let's Talk
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Mobile Slide-Down Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#0B1118] px-5 py-4 space-y-1">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#0F172A] dark:text-slate-100 hover:bg-[#F7F9FB] dark:hover:bg-slate-800"
+            >
+              {item.label}
+            </a>
+          ))}
+          <div className="pt-3 mt-2 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenResumeModal();
+              }}
+              className="flex-1 px-4 py-2.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 text-sm font-medium text-[#0F172A] dark:text-white text-center"
+            >
+              Resume
+            </button>
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex-1 px-4 py-2.5 rounded-lg bg-[#2C6585] hover:bg-[#1E4B63] text-white text-sm font-medium text-center"
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

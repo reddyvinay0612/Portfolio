@@ -4,44 +4,28 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        dark: {
-          bg: "#070709",
-          card: "rgba(18, 18, 26, 0.7)",
-          border: "rgba(255, 255, 255, 0.08)",
-          subtle: "#161622",
+        slateInk: {
+          primary: '#0F172A',
+          body: '#475569',
+          muted: '#64748B',
+          surface: '#F7F9FB',
+          border: '#E2E8F0',
         },
-        brand: {
-          purple: "#9d4edf",
-          violet: "#7b2cbf",
-          cyan: "#00f5d4",
-          pink: "#f72585",
-          accent: "#c77dff"
-        }
+        accent: {
+          DEFAULT: '#2C6585',
+          hover: '#1E4B63',
+          tint: '#EEF5F9',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-      animation: {
-        'pulse-glow': 'pulseGlow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'spin-slow': 'spin 20s linear infinite',
-      },
-      keyframes: {
-        pulseGlow: {
-          '0%, 100%': { opacity: '0.25', transform: 'scale(1)' },
-          '50%': { opacity: '0.45', transform: 'scale(1.1)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-12px)' },
-        }
-      }
     },
   },
   plugins: [],
-}
+};
