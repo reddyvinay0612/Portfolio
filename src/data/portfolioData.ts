@@ -5,6 +5,7 @@ export interface Project {
   period: string;
   role?: string;
   metricPill: string;
+  image: string;
   description: string;
   problem: string;
   architecture: string;
@@ -77,6 +78,7 @@ export const PORTFOLIO_DATA = {
       period: 'Nov 2026',
       role: 'Automation & Full-Stack Developer',
       metricPill: '7 n8n Workflows',
+      image: '/projects/gym-whatsapp-n8n.jpg',
       diagramType: 'n8n-gym',
       description:
         'Automated gym operations and WhatsApp member retention platform built with 7 modular n8n workflows, Google Sheets schemas, and a React + Vite Command Center UI.',
@@ -100,6 +102,7 @@ export const PORTFOLIO_DATA = {
       period: 'Nov 2026',
       role: 'System Architect & Developer',
       metricPill: '6 n8n Workflows',
+      image: '/projects/smart-hotel-qr-n8n.jpg',
       diagramType: 'n8n-hotel',
       description:
         'Contactless QR hospitality platform replacing paper registers with 6 event-driven n8n webhook workflows across room bookings, dining, kitchen, billing, and feedback.',
@@ -123,6 +126,7 @@ export const PORTFOLIO_DATA = {
       period: 'Nov 2026',
       role: 'Lead ML & Backend Engineer',
       metricPill: '98% Test Accuracy',
+      image: '/projects/camps-ml.jpg',
       diagramType: 'camps',
       description:
         'Institutional early-warning platform predicting student failure risk with 98% accuracy (XGBoost), forecasting SGPA trajectories (R² = 0.966), and generating TreeSHAP faculty interventions.',
@@ -146,6 +150,7 @@ export const PORTFOLIO_DATA = {
       period: 'Sept 2026',
       role: 'Full-Stack & ML Architect',
       metricPill: 'R² = 98.94%',
+      image: '/projects/bharat-house-price.jpg',
       diagramType: 'housing',
       description:
         'Indian real estate valuation platform combining 5-fold cross-validated XGBoost/GB models (R² = 98.94%, RMSE ₹9.73L on 13,320+ records), TreeSHAP waterfalls, and GIS maps.',
@@ -169,6 +174,7 @@ export const PORTFOLIO_DATA = {
       period: 'Ongoing Major Project',
       role: 'Full-Stack & Deep Learning',
       metricPill: 'PyTorch CNN-LSTM',
+      image: '/projects/ecowatt-ai.jpg',
       diagramType: 'ecowatt',
       description:
         'Residential energy management system tracking live consumption, flagging load anomalies, and forecasting electricity usage using a hybrid PyTorch CNN-LSTM architecture.',
@@ -191,6 +197,7 @@ export const PORTFOLIO_DATA = {
       period: 'July 2026',
       role: 'Hackathon Prototype',
       metricPill: '36-Hr National Hack',
+      image: '/projects/fintech-fraud-prevention.jpg',
       diagramType: 'fintech',
       description:
         'Proactive pre-transaction security prototype countering Agentic AI mimicking human voice, typing cadence, and navigation to bypass passwords, 2FA, and facial auth.',
@@ -212,6 +219,7 @@ export const PORTFOLIO_DATA = {
       period: 'Completed',
       role: 'ML & Flask Developer',
       metricPill: '75% CNN Accuracy',
+      image: '/projects/skin-analyzer.jpg',
       diagramType: 'skin',
       description:
         'Computer vision web app classifying skin conditions from facial images using TensorFlow/Keras CNNs (75% accuracy), OpenCV, MediaPipe, and Flask.',
@@ -233,6 +241,7 @@ export const PORTFOLIO_DATA = {
       period: 'Nov 2024',
       role: 'Team Lead (4 Members)',
       metricPill: 'Team Lead',
+      image: '/projects/student-resource-hub.jpg',
       diagramType: 'resource-hub',
       description:
         'Collaborative student portal with authentication, categorized study material upload/download, and an integrated AI chatbot for adaptive learning.',

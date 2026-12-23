@@ -31,8 +31,8 @@ export const Projects: React.FC = () => {
   return (
     <section id="projects" className="py-20 bg-white border-b border-[#E6E4DD]">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        {/* Section Header + Clean Text Filter Links */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E6E4DD]">
+        {/* Section Header + Clean Text Filter Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E6E4DD] mb-10">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#787872]">
               01 — Selected Work
@@ -42,7 +42,7 @@ export const Projects: React.FC = () => {
             </h2>
           </div>
 
-          <div role="tablist" aria-label="Filter projects" className="flex flex-wrap items-center gap-4 text-sm">
+          <div role="tablist" aria-label="Filter projects" className="flex flex-wrap items-center gap-5 text-sm">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -65,51 +65,74 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        {/* Clean Numbered Editorial Index Rows */}
-        <div className="divide-y divide-[#E6E4DD]">
+        {/* 2-Column Editorial Visual Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredProjects.map((project, idx) => (
             <article
               key={project.id}
-              className="group py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-[#FAF9F6] -mx-3 px-3 rounded-lg transition-colors"
+              className="group bg-[#FAF9F6] border border-[#E6E4DD] rounded-lg overflow-hidden flex flex-col justify-between hover:border-[#141413]/40 transition-colors"
             >
-              {/* Index & Year */}
-              <div className="md:col-span-3 flex md:flex-col items-baseline justify-between gap-2">
-                <span className="font-mono text-xs text-[#787872]">
-                  {String(idx + 1).padStart(2, '0')} / {project.category}
-                </span>
-                <span className="font-mono text-xs text-[#787872]">
-                  {project.period}
-                </span>
-              </div>
+              <div>
+                {/* Project Preview Image */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`Inspect ${project.title} case study`}
+                  className="block w-full aspect-[16/9] overflow-hidden bg-[#F2F0EA] border-b border-[#E6E4DD] cursor-pointer"
+                >
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
 
-              {/* Title, Description & Stack */}
-              <div className="md:col-span-6">
-                <div className="flex flex-wrap items-baseline gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="text-left text-lg sm:text-xl font-semibold text-[#141413] group-hover:text-[#0F4C5C] transition-colors"
-                  >
-                    {project.title}
-                  </button>
+                {/* Project Body */}
+                <div className="p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#787872]">
+                    <span>
+                      {String(idx + 1).padStart(2, '0')} · {project.category}
+                    </span>
+                    <span className="text-[#0F4C5C] font-medium">{project.metricPill}</span>
+                  </div>
+
+                  <div className="mt-2 flex items-baseline justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="text-left text-lg sm:text-xl font-semibold text-[#141413] group-hover:text-[#0F4C5C] transition-colors leading-snug"
+                    >
+                      {project.title}
+                    </button>
+                  </div>
+
+                  <p className="mt-2 text-sm text-[#52524E] leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  {/* Top 2 Highlights */}
+                  <ul className="mt-3.5 space-y-1.5">
+                    {project.highlights.slice(0, 2).map((hl, hIdx) => (
+                      <li key={hIdx} className="text-xs text-[#52524E] flex items-start gap-2 leading-relaxed">
+                        <span className="text-[#0F4C5C] shrink-0">—</span>
+                        <span>{hl}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Clean Mono Stack */}
+                  <p className="mt-4 font-mono text-[11px] text-[#787872]">
+                    {project.technologies.join(' · ')}
+                  </p>
                 </div>
-
-                <p className="mt-2 text-sm text-[#52524E] leading-relaxed">
-                  {project.description}
-                </p>
-
-                <p className="mt-3 font-mono text-xs text-[#787872]">
-                  {project.technologies.slice(0, 5).join(' · ')}
-                </p>
               </div>
 
-              {/* Outcome & Actions */}
-              <div className="md:col-span-3 flex md:flex-col md:items-end justify-between gap-3">
-                <span className="font-mono text-xs font-medium text-[#0F4C5C]">
-                  {project.metricPill}
-                </span>
+              {/* Footer Actions */}
+              <div className="px-5 sm:px-6 py-3.5 border-t border-[#E6E4DD] bg-white flex items-center justify-between text-xs font-medium">
+                <span className="font-mono text-[#787872]">{project.period}</span>
 
-                <div className="flex items-center gap-4 text-xs font-medium">
+                <div className="flex items-center gap-4">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
@@ -175,7 +198,25 @@ export const Projects: React.FC = () => {
                   </button>
                 </div>
 
+                {/* Full Preview Image inside Case Study */}
+                <div className="mt-5 aspect-[16/9] rounded-lg overflow-hidden border border-[#E6E4DD] bg-white">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+
                 <div className="mt-6">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#787872]">
+                    Overview
+                  </h4>
+                  <p className="mt-1.5 text-sm text-[#52524E] leading-relaxed">
+                    {selectedProject.description}
+                  </p>
+                </div>
+
+                <div className="mt-5">
                   <h4 className="font-mono text-xs uppercase tracking-wider text-[#787872]">
                     Problem
                   </h4>
