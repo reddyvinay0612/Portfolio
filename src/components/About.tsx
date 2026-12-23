@@ -1,90 +1,82 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import profileImg from '../assets/profile.jpg';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export const About: React.FC = () => {
-  const { personal } = PORTFOLIO_DATA;
+  const { personal, skillGroups } = PORTFOLIO_DATA;
 
   return (
-    <section
-      id="about"
-      className="py-20 bg-[#F7F9FB] dark:bg-[#0F172A]/60 border-b border-[#E2E8F0] dark:border-slate-800/90"
-    >
+    <section id="about" className="py-20 bg-[#FAF9F6] border-b border-[#E6E4DD]">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.35 }}
-          className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start"
+          transition={{ duration: 0.3 }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12"
         >
-          {/* Upright Clean Headshot */}
-          <div className="md:col-span-4 flex justify-start">
-            <div className="w-56 sm:w-64 aspect-[4/5] rounded-2xl overflow-hidden border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900">
-              <img
-                src={profileImg}
-                alt="Vinayprakash"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-          </div>
-
-          {/* Bio & Structured Facts */}
-          <div className="md:col-span-8">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#2C6585] dark:text-[#60A5CA] font-semibold">
-              About
-            </span>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">
-              Engineering practical software from model to workflow
+          {/* Left Column: Background & Quick Facts */}
+          <div className="lg:col-span-5">
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#787872]">
+              02 — About &amp; Stack
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-normal text-[#141413]">
+              Engineering with clarity and measurable impact
             </h2>
 
-            <div className="mt-4 space-y-3.5 text-sm sm:text-base text-[#475569] dark:text-slate-300 leading-relaxed">
-              {personal.aboutParagraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
+            <div className="mt-5 space-y-4 text-sm sm:text-[15px] text-[#52524E] leading-relaxed">
+              {personal.aboutParagraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
               ))}
             </div>
 
-            {/* Clean Metadata Grid */}
-            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900/90 border border-[#E2E8F0] dark:border-slate-800">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] dark:text-slate-400">
-                  Location
-                </div>
-                <div className="mt-0.5 text-sm font-medium text-[#0F172A] dark:text-slate-100">
-                  {personal.location}
-                </div>
+            <dl className="mt-8 border-t border-[#E6E4DD] divide-y divide-[#E6E4DD] text-sm">
+              <div className="py-3 flex items-center justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#787872]">Location</dt>
+                <dd className="text-[#141413] font-medium text-right">{personal.location}</dd>
               </div>
+              <div className="py-3 flex items-center justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#787872]">Email</dt>
+                <dd>
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="text-[#0F4C5C] font-medium hover:underline"
+                  >
+                    {personal.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="py-3 flex items-center justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#787872]">GPA</dt>
+                <dd className="text-[#141413] font-medium">{personal.gpa} (No backlogs)</dd>
+              </div>
+              <div className="py-3 flex items-center justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#787872]">Languages</dt>
+                <dd className="text-[#141413] font-medium">{personal.spokenLanguages.join(', ')}</dd>
+              </div>
+            </dl>
+          </div>
 
-              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900/90 border border-[#E2E8F0] dark:border-slate-800">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] dark:text-slate-400">
-                  Direct Email
-                </div>
-                <a
-                  href={`mailto:${personal.email}`}
-                  className="mt-0.5 block text-sm font-medium text-[#2C6585] dark:text-[#60A5CA] hover:underline truncate"
+          {/* Right Column: Clean Definition-List Skills Matrix */}
+          <div className="lg:col-span-7">
+            <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#787872] mb-4">
+              Technical Capabilities
+            </h3>
+
+            <div className="bg-white border border-[#E6E4DD] rounded-lg divide-y divide-[#E6E4DD]">
+              {skillGroups.map((group) => (
+                <div
+                  key={group.title}
+                  className="p-4 sm:px-5 sm:py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline"
                 >
-                  {personal.email}
-                </a>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900/90 border border-[#E2E8F0] dark:border-slate-800">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] dark:text-slate-400">
-                  Degree &amp; GPA
+                  <div className="sm:col-span-4 text-xs font-mono font-medium uppercase tracking-wider text-[#141413]">
+                    {group.title}
+                  </div>
+                  <div className="sm:col-span-8 text-sm text-[#52524E] leading-relaxed">
+                    {group.skills.join(' · ')}
+                  </div>
                 </div>
-                <div className="mt-0.5 text-sm font-medium text-[#0F172A] dark:text-slate-100">
-                  B.E. CS &amp; Design · {personal.gpa}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900/90 border border-[#E2E8F0] dark:border-slate-800">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] dark:text-slate-400">
-                  Spoken Languages
-                </div>
-                <div className="mt-0.5 text-sm font-medium text-[#0F172A] dark:text-slate-100">
-                  {personal.spokenLanguages.join(', ')}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </motion.div>

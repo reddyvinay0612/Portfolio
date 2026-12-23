@@ -1,52 +1,9 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, ArrowUpRight, X, CheckCircle2, Layers } from 'lucide-react';
+import { ArrowUpRight, X, Check } from 'lucide-react';
 import { PORTFOLIO_DATA, Project } from '../data/portfolioData';
 
 const CATEGORIES = ['All', 'n8n Automation', 'ML & XAI', 'Full-Stack & AI'] as const;
-
-const ProjectPreviewVisual: React.FC<{ project: Project }> = ({ project }) => {
-  const nodesMap: Record<Project['diagramType'], [string, string, string]> = {
-    'n8n-gym': ['Form / Cron', 'n8n (7 Flows)', 'WhatsApp + Sheets'],
-    'n8n-hotel': ['QR Scan', 'Node Proxy + n8n', 'Kitchen & Billing'],
-    camps: ['CIE + Attendance', 'XGBoost + SMOTE', 'TreeSHAP Alerts'],
-    housing: ['13.3k Records', 'FastAPI + XGBoost', 'SHAP + GIS Map'],
-    ecowatt: ['Load Stream', 'CNN-LSTM', 'Anomaly Alerts'],
-    fintech: ['Session Signal', 'Behavior Check', 'Pre-Transfer Hold'],
-    skin: ['Facial ROI', 'Keras CNN', 'Flask Regimen'],
-    'resource-hub': ['Auth + Upload', 'SQL Store', 'AI Tutor Bot'],
-  };
-
-  const [left, mid, right] = nodesMap[project.diagramType];
-
-  return (
-    <div className="relative w-full h-32 rounded-xl bg-[#F7F9FB] dark:bg-slate-800/70 border border-[#E2E8F0] dark:border-slate-700/80 px-4 flex items-center justify-between overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-40 dark:opacity-15 pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(#CBD5E1 1px, transparent 1px)',
-          backgroundSize: '16px 16px',
-        }}
-      />
-
-      {/* Minimal 3-node architecture flow */}
-      <div className="relative z-10 w-full flex items-center justify-between gap-2 text-[11px] font-mono">
-        <span className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 text-[#0F172A] dark:text-slate-200 truncate">
-          {left}
-        </span>
-        <span className="h-[1px] flex-1 bg-[#CBD5E1] dark:bg-slate-600 relative min-w-[12px]" />
-        <span className="px-2.5 py-1.5 rounded-lg bg-[#EEF5F9] dark:bg-[#2C6585]/30 border border-[#2C6585]/30 text-[#1E4B63] dark:text-[#7CC4E8] font-semibold truncate">
-          {mid}
-        </span>
-        <span className="h-[1px] flex-1 bg-[#CBD5E1] dark:bg-slate-600 relative min-w-[12px]" />
-        <span className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 text-[#0F172A] dark:text-slate-200 truncate">
-          {right}
-        </span>
-      </div>
-    </div>
-  );
-};
 
 export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -72,26 +29,20 @@ export const Projects: React.FC = () => {
   }, [selectedProject]);
 
   return (
-    <section
-      id="projects"
-      className="py-20 bg-white dark:bg-[#0B1118] border-b border-[#E2E8F0] dark:border-slate-800/90"
-    >
+    <section id="projects" className="py-20 bg-white border-b border-[#E6E4DD]">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        {/* Header + Filter Tabs */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        {/* Section Header + Clean Text Filter Links */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E6E4DD]">
           <div>
-            <span className="text-xs font-mono uppercase tracking-wider text-[#2C6585] dark:text-[#60A5CA] font-semibold">
-              Selected Work
-            </span>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#787872]">
+              01 — Selected Work
+            </p>
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-[#141413]">
               Engineering Projects
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#475569] dark:text-slate-400 max-w-xl">
-              Production n8n workflow systems, explainable ML pipelines, and full-stack web applications.
-            </p>
           </div>
 
-          <div role="tablist" aria-label="Filter projects by category" className="flex flex-wrap gap-1.5">
+          <div role="tablist" aria-label="Filter projects" className="flex flex-wrap items-center gap-4 text-sm">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -101,10 +52,10 @@ export const Projects: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585] ${
+                  className={`pb-1 transition-colors border-b ${
                     active
-                      ? 'bg-[#2C6585] text-white'
-                      : 'bg-[#F7F9FB] dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-[#475569] dark:text-slate-300 hover:border-[#2C6585]'
+                      ? 'border-[#141413] text-[#141413] font-semibold'
+                      : 'border-transparent text-[#787872] hover:text-[#141413]'
                   }`}
                 >
                   {cat}
@@ -114,90 +65,77 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        {/* 2-Column Editorial Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Clean Numbered Editorial Index Rows */}
+        <div className="divide-y divide-[#E6E4DD]">
           {filteredProjects.map((project, idx) => (
-            <motion.article
+            <article
               key={project.id}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: Math.min(idx * 0.04, 0.2) }}
-              className="group rounded-2xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 sm:p-6 flex flex-col justify-between hover:border-[#2C6585]/60 transition-colors"
+              className="group py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-[#FAF9F6] -mx-3 px-3 rounded-lg transition-colors"
             >
-              <div>
-                {/* Crisp Architecture Preview */}
-                <ProjectPreviewVisual project={project} />
+              {/* Index & Year */}
+              <div className="md:col-span-3 flex md:flex-col items-baseline justify-between gap-2">
+                <span className="font-mono text-xs text-[#787872]">
+                  {String(idx + 1).padStart(2, '0')} / {project.category}
+                </span>
+                <span className="font-mono text-xs text-[#787872]">
+                  {project.period}
+                </span>
+              </div>
 
-                {/* Meta Row */}
-                <div className="mt-4 flex items-center justify-between gap-2 text-xs font-mono">
-                  <span className="text-[#2C6585] dark:text-[#60A5CA] font-semibold">
-                    {project.category}
-                  </span>
-                  <span className="text-[#64748B] dark:text-slate-400">{project.period}</span>
-                </div>
-
-                {/* Title + Metric Pill */}
-                <div className="mt-2 flex items-start justify-between gap-3">
-                  <h3 className="text-lg font-bold text-[#0F172A] dark:text-white leading-snug">
+              {/* Title, Description & Stack */}
+              <div className="md:col-span-6">
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="text-left text-lg sm:text-xl font-semibold text-[#141413] group-hover:text-[#0F4C5C] transition-colors"
+                  >
                     {project.title}
-                  </h3>
-                  <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-[#EEF5F9] dark:bg-[#2C6585]/25 border border-[#CBD5E1] dark:border-[#2C6585]/40 text-[#1E4B63] dark:text-[#7CC4E8] text-[11px] font-mono font-semibold">
-                    {project.metricPill}
-                  </span>
+                  </button>
                 </div>
 
-                {/* Summary */}
-                <p className="mt-2.5 text-sm text-[#475569] dark:text-slate-300 leading-relaxed line-clamp-2">
+                <p className="mt-2 text-sm text-[#52524E] leading-relaxed">
                   {project.description}
                 </p>
 
-                {/* Max 4 Tech Pills */}
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.technologies.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-0.5 rounded-md bg-[#F7F9FB] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-[11px] font-mono text-[#475569] dark:text-slate-300"
+                <p className="mt-3 font-mono text-xs text-[#787872]">
+                  {project.technologies.slice(0, 5).join(' · ')}
+                </p>
+              </div>
+
+              {/* Outcome & Actions */}
+              <div className="md:col-span-3 flex md:flex-col md:items-end justify-between gap-3">
+                <span className="font-mono text-xs font-medium text-[#0F4C5C]">
+                  {project.metricPill}
+                </span>
+
+                <div className="flex items-center gap-4 text-xs font-medium">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="text-[#141413] hover:text-[#0F4C5C] underline underline-offset-4 transition-colors"
+                  >
+                    Case Study
+                  </button>
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-0.5 text-[#52524E] hover:text-[#141413] transition-colors"
                     >
-                      {tech}
-                    </span>
-                  ))}
+                      <span>GitHub</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
-
-              {/* Card Actions */}
-              <div className="mt-5 pt-4 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2C6585] dark:text-[#60A5CA] hover:text-[#1E4B63] dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585] rounded"
-                >
-                  <span>Case Study</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-
-                {project.githubUrl ? (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-slate-700 hover:border-[#2C6585] text-xs font-medium text-[#0F172A] dark:text-slate-200 transition-colors"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
-                ) : (
-                  <span className="text-xs font-mono text-[#64748B] dark:text-slate-500">
-                    Hackathon Build
-                  </span>
-                )}
-              </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
 
-      {/* Slide-Over Case Study Drawer */}
+      {/* Case Study Slide-Over Drawer */}
       <AnimatePresence>
         {selectedProject && (
           <div
@@ -205,38 +143,24 @@ export const Projects: React.FC = () => {
             aria-modal="true"
             aria-label={`${selectedProject.title} case study`}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[60] bg-slate-950/50 backdrop-blur-sm flex justify-end"
+            className="fixed inset-0 z-[60] bg-[#141413]/45 backdrop-blur-xs flex justify-end"
           >
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
+              transition={{ duration: 0.24, ease: 'easeOut' }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl h-full bg-white dark:bg-[#0B1118] border-l border-[#E2E8F0] dark:border-slate-800 overflow-y-auto p-6 sm:p-8 flex flex-col justify-between shadow-2xl"
+              className="w-full max-w-xl h-full bg-[#FAF9F6] border-l border-[#E6E4DD] overflow-y-auto p-6 sm:p-8 flex flex-col justify-between shadow-2xl"
             >
               <div>
-                {/* Drawer Header */}
-                <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#E2E8F0] dark:border-slate-800">
+                <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#E6E4DD]">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                      <span className="text-[#2C6585] dark:text-[#60A5CA] font-semibold">
-                        {selectedProject.category}
-                      </span>
-                      <span className="text-slate-300 dark:text-slate-700">·</span>
-                      <span className="text-[#64748B] dark:text-slate-400">
-                        {selectedProject.period}
-                      </span>
-                      {selectedProject.role && (
-                        <>
-                          <span className="text-slate-300 dark:text-slate-700">·</span>
-                          <span className="text-[#64748B] dark:text-slate-400">
-                            {selectedProject.role}
-                          </span>
-                        </>
-                      )}
+                    <div className="font-mono text-xs text-[#787872]">
+                      {selectedProject.category} · {selectedProject.period}
+                      {selectedProject.role ? ` · ${selectedProject.role}` : ''}
                     </div>
-                    <h3 className="mt-2 text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-white">
+                    <h3 className="mt-2 font-serif text-2xl font-normal text-[#141413]">
                       {selectedProject.title}
                     </h3>
                   </div>
@@ -245,83 +169,70 @@ export const Projects: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedProject(null)}
                     aria-label="Close case study"
-                    className="p-2 rounded-lg border border-[#E2E8F0] dark:border-slate-700 text-[#475569] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white"
+                    className="p-2 rounded-md border border-[#E6E4DD] bg-white text-[#52524E] hover:text-[#141413]"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                {/* Problem */}
                 <div className="mt-6">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#64748B] dark:text-slate-400 font-semibold">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#787872]">
                     Problem
                   </h4>
-                  <p className="mt-1.5 text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
+                  <p className="mt-1.5 text-sm text-[#52524E] leading-relaxed">
                     {selectedProject.problem}
                   </p>
                 </div>
 
-                {/* Architecture / Solution */}
                 <div className="mt-5">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#64748B] dark:text-slate-400 font-semibold">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#787872]">
                     Architecture &amp; Solution
                   </h4>
-                  <p className="mt-1.5 text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
+                  <p className="mt-1.5 text-sm text-[#52524E] leading-relaxed">
                     {selectedProject.architecture}
                   </p>
                 </div>
 
-                {/* Technical Highlights */}
-                <div className="mt-5">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#64748B] dark:text-slate-400 font-semibold mb-2.5">
-                    Technical Highlights
+                <div className="mt-6">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#787872] mb-2.5">
+                    Key Technical Details
                   </h4>
-                  <ul className="space-y-2">
+                  <ul className="space-y-2.5">
                     {selectedProject.highlights.map((item, i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-2.5 text-sm text-[#0F172A] dark:text-slate-200 bg-[#F7F9FB] dark:bg-slate-900 p-3 rounded-xl border border-[#E2E8F0] dark:border-slate-800"
+                        className="flex items-start gap-2.5 text-sm text-[#141413] bg-white p-3 rounded-md border border-[#E6E4DD]"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#2C6585] dark:text-[#60A5CA] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#0F4C5C] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Tech Stack */}
                 <div className="mt-6">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#64748B] dark:text-slate-400 font-semibold mb-2.5 flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>Tech Stack</span>
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#787872] mb-2">
+                    Stack
                   </h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {selectedProject.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-md bg-[#EEF5F9] dark:bg-slate-800 border border-[#CBD5E1] dark:border-slate-700 text-xs font-mono text-[#1E4B63] dark:text-[#7CC4E8]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="font-mono text-xs text-[#141413]">
+                    {selectedProject.technologies.join(' · ')}
+                  </p>
                 </div>
               </div>
 
-              {/* Drawer Footer */}
-              <div className="mt-8 pt-5 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between gap-3">
+              <div className="mt-8 pt-5 border-t border-[#E6E4DD] flex items-center justify-between gap-3">
                 {selectedProject.githubUrl ? (
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2C6585] hover:bg-[#1E4B63] text-white text-sm font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#141413] hover:bg-[#0F4C5C] text-[#FAF9F6] text-sm font-medium transition-colors"
                   >
-                    <Github className="w-4 h-4" />
-                    <span>View GitHub Repository</span>
+                    <span>View on GitHub</span>
+                    <ArrowUpRight className="w-4 h-4" />
                   </a>
                 ) : (
-                  <span className="text-xs font-mono text-[#64748B] dark:text-slate-400">
+                  <span className="font-mono text-xs text-[#787872]">
                     National Hackathon Prototype
                   </span>
                 )}
@@ -329,7 +240,7 @@ export const Projects: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="px-4 py-2 rounded-lg border border-[#E2E8F0] dark:border-slate-700 text-sm font-medium text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white"
+                  className="px-4 py-2 rounded-md border border-[#D4D1C7] bg-white text-sm font-medium text-[#141413]"
                 >
                   Close
                 </button>

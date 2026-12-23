@@ -22,41 +22,35 @@ export const Certifications: React.FC = () => {
   }, [selectedCert]);
 
   return (
-    <section
-      id="credentials"
-      className="py-20 bg-[#F7F9FB] dark:bg-[#0F172A]/60 border-b border-[#E2E8F0] dark:border-slate-800/90"
-    >
+    <section id="credentials" className="py-20 bg-[#FAF9F6] border-b border-[#E6E4DD]">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <div className="mb-10">
-          <span className="text-xs font-mono uppercase tracking-wider text-[#2C6585] dark:text-[#60A5CA] font-semibold">
-            Credentials
-          </span>
-          <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">
-            Certifications &amp; Verified Training
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#475569] dark:text-slate-400 max-w-xl">
-            Click any certificate to inspect the full-resolution document.
+        <div className="pb-8 border-b border-[#E6E4DD] mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#787872]">
+              04 — Credentials
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-normal text-[#141413]">
+              Certifications &amp; Verified Training
+            </h2>
+          </div>
+          <p className="text-xs font-mono text-[#787872]">
+            Click any certificate to view full size
           </p>
         </div>
 
-        {/* Clean 3-Column Certificate Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {certs.map((cert, idx) => (
-            <motion.article
+        {/* Clean 3-Column Paper Frame Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {certs.map((cert) => (
+            <article
               key={cert.id}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: idx * 0.04 }}
-              className="rounded-2xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 flex flex-col justify-between hover:border-[#2C6585]/60 transition-colors"
+              className="bg-white border border-[#E6E4DD] rounded-lg p-3.5 flex flex-col justify-between hover:border-[#141413]/40 transition-colors"
             >
               <div>
-                {/* Landscape Preview Frame */}
                 <button
                   type="button"
                   onClick={() => setSelectedCert(cert)}
                   aria-label={`View full certificate: ${cert.title}`}
-                  className="relative w-full aspect-[1.4/1] rounded-xl overflow-hidden bg-[#F7F9FB] dark:bg-slate-950 border border-[#E2E8F0] dark:border-slate-800 p-1.5 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6585]"
+                  className="relative w-full aspect-[1.4/1] rounded overflow-hidden bg-[#F5F4F0] border border-[#E6E4DD] p-1 group cursor-pointer"
                 >
                   <img
                     src={cert.image}
@@ -64,48 +58,36 @@ export const Certifications: React.FC = () => {
                     loading="lazy"
                     className="w-full h-full object-contain object-center"
                   />
-
-                  <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/35 transition-colors flex items-center justify-center pointer-events-none">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-slate-950/85 text-white text-xs font-mono font-medium inline-flex items-center gap-1.5">
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      <span>View Full</span>
+                  <div className="absolute inset-0 bg-[#141413]/0 group-hover:bg-[#141413]/30 transition-colors flex items-center justify-center pointer-events-none">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded bg-[#141413] text-[#FAF9F6] text-[11px] font-mono inline-flex items-center gap-1.5">
+                      <Maximize2 className="w-3 h-3" />
+                      <span>Enlarge</span>
                     </span>
                   </div>
                 </button>
 
-                {/* Metadata */}
-                <div className="mt-3.5 flex items-center justify-between gap-2 text-[11px] font-mono">
-                  <span className="text-[#2C6585] dark:text-[#60A5CA] font-semibold truncate">
-                    {cert.issuer}
-                  </span>
-                  <span className="text-[#64748B] dark:text-slate-400 shrink-0">
-                    {cert.date || cert.period}
-                  </span>
+                <div className="mt-3 flex items-center justify-between gap-2 text-[11px] font-mono text-[#787872]">
+                  <span className="truncate text-[#0F4C5C] font-medium">{cert.issuer}</span>
+                  <span className="shrink-0">{cert.date || cert.period}</span>
                 </div>
 
-                <h3 className="mt-1 text-sm font-bold text-[#0F172A] dark:text-white leading-snug line-clamp-2">
+                <h3 className="mt-1 text-sm font-semibold text-[#141413] leading-snug line-clamp-2">
                   {cert.title}
                 </h3>
-
-                <p className="mt-1.5 text-xs text-[#475569] dark:text-slate-400 line-clamp-2 leading-relaxed">
-                  {cert.description}
-                </p>
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-[#64748B] dark:text-slate-400">
+              <div className="mt-3 pt-2.5 border-t border-[#E6E4DD] flex items-center justify-between text-[11px] font-mono text-[#787872]">
                 <span className="truncate">{cert.verificationBadge}</span>
                 {cert.credentialId && (
-                  <span className="shrink-0 text-[#0F172A] dark:text-slate-300 font-medium">
-                    {cert.credentialId}
-                  </span>
+                  <span className="shrink-0 text-[#141413]">{cert.credentialId}</span>
                 )}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
 
-      {/* Pure Full-Screen Certificate Lightbox */}
+      {/* Pure Full-Screen Lightbox */}
       <AnimatePresence>
         {selectedCert && (
           <div
@@ -113,7 +95,7 @@ export const Certifications: React.FC = () => {
             aria-modal="true"
             aria-label={selectedCert.title}
             onClick={() => setSelectedCert(null)}
-            className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-slate-950/90 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-[#141413]/92 backdrop-blur-sm"
           >
             <button
               type="button"
@@ -125,17 +107,17 @@ export const Certifications: React.FC = () => {
             </button>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
               className="max-w-[94vw] max-h-[92vh] flex flex-col items-center"
             >
               <img
                 src={selectedCert.image}
                 alt={selectedCert.title}
-                className="max-h-[85vh] max-w-[94vw] w-auto h-auto object-contain rounded-lg shadow-2xl select-none"
+                className="max-h-[85vh] max-w-[94vw] w-auto h-auto object-contain rounded shadow-2xl select-none"
               />
               <p className="mt-3 text-xs sm:text-sm font-mono text-white/85 text-center">
                 {selectedCert.title} — {selectedCert.issuer}
